@@ -1,0 +1,382 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFF2DA;
+  }
+
+  body {
+    background-color: #FFF2DA;
+    color: #17130F;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: clip;
+  }
+
+  /* Accessible High-Contrast Visible Focus Rings */
+  :focus-visible {
+    outline: 3px solid #F47721 !important;
+    outline-offset: 3px !important;
+    border-radius: 4px;
+  }
+
+  /* Retro Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #FFF2DA;
+    border-left: 2px solid #17130F;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #F47721;
+    border: 2px solid #17130F;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C94D12;
+  }
+}
+
+/* Retro Paper Texture & Halftone Backgrounds */
+.retro-halftone {
+  background-image: radial-gradient(#17130F 1px, transparent 1px);
+  background-size: 16px 16px;
+  opacity: 0.06;
+}
+
+.retro-stripes {
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 48px,
+    rgba(244, 119, 33, 0.05) 48px,
+    rgba(244, 119, 33, 0.05) 50px
+  );
+}
+
+/* Retro Physical Card Style */
+.retro-card {
+  background-color: #FFFFFF;
+  border: 2px solid #17130F;
+  box-shadow: 4px 4px 0px #17130F;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.retro-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 6px 6px 0px #17130F;
+}
+
+/* Tactile Physical Button */
+.retro-button {
+  border: 2px solid #17130F;
+  box-shadow: 3px 3px 0px #17130F;
+  transition: all 0.15s ease-out;
+}
+
+.retro-button:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px #17130F;
+}
+
+.retro-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #17130F;
+}
+
+/* Decorative Tape Elements */
+.tape-strip {
+  position: relative;
+}
+.tape-strip::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 70px;
+  height: 22px;
+  background-color: rgba(255, 242, 218, 0.85);
+  border: 1px dashed rgba(23, 19, 15, 0.4);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Rubber Stamp Styling */
+.rubber-stamp-red {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border: 2px dashed #E83232;
+  color: #E83232;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: 4px;
+  transform: rotate(-3deg);
+  opacity: 0.9;
+}
+
+.rubber-stamp-orange {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border: 2px solid #F47721;
+  color: #F47721;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: 4px;
+  transform: rotate(2deg);
+}
+
+/* 3D Perspective & Card Flip */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Three-Line Editorial Typography Entrance Animations */
+@keyframes title-stagger-slide {
+  0% {
+    opacity: 0;
+    transform: translateY(35px) scale(0.96);
+  }
+  65% {
+    transform: translateY(-5px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-title-line-1 {
+  animation: title-stagger-slide 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s backwards;
+}
+
+.animate-title-line-2 {
+  animation: title-stagger-slide 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s backwards;
+}
+
+.animate-title-line-3 {
+  animation: title-stagger-slide 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s backwards;
+}
+
+/* Hanging ID Card Physical Animations */
+@keyframes id-card-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0.8deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-1deg);
+  }
+}
+
+.animate-id-float {
+  animation: id-card-float 4.2s ease-in-out infinite;
+}
+
+@keyframes lanyard-sway {
+  0%, 100% {
+    transform: rotate(1.2deg);
+  }
+  50% {
+    transform: rotate(-1.4deg);
+  }
+}
+
+.animate-lanyard-sway {
+  transform-origin: top center;
+  animation: lanyard-sway 4.2s ease-in-out infinite;
+}
+
+/* Playful Hover Shake */
+@keyframes id-card-shake {
+  0% { transform: rotate(0deg) scale(1); }
+  20% { transform: rotate(-3deg) scale(1.02); }
+  40% { transform: rotate(2.5deg) scale(1.02); }
+  60% { transform: rotate(-2deg) scale(1.01); }
+  80% { transform: rotate(1.5deg) scale(1.01); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+.animate-id-shake {
+  animation: id-card-shake 0.42s ease-in-out;
+}
+
+/* Click Jump (Squash & Stretch) */
+@keyframes id-card-jump {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  20% {
+    transform: translateY(6px) scale(1.06, 0.94);
+  }
+  45% {
+    transform: translateY(-24px) scale(0.95, 1.06);
+  }
+  75% {
+    transform: translateY(-4px) scale(1.02, 0.98);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+.animate-id-jump {
+  animation: id-card-jump 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Decorative Stickers Floating Animations */
+@keyframes sticker-float-1 {
+  0%, 100% { transform: translateY(0px) rotate(-6deg); }
+  50% { transform: translateY(-7px) rotate(-2deg); }
+}
+
+@keyframes sticker-float-2 {
+  0%, 100% { transform: translateY(0px) rotate(8deg); }
+  50% { transform: translateY(-8px) rotate(14deg); }
+}
+
+@keyframes sticker-float-3 {
+  0%, 100% { transform: translateY(0px) rotate(4deg); }
+  50% { transform: translateY(-6px) rotate(0deg); }
+}
+
+@keyframes sticker-pulse {
+  0%, 100% { transform: scale(1) rotate(12deg); }
+  50% { transform: scale(1.1) rotate(16deg); }
+}
+
+.animate-sticker-1 {
+  animation: sticker-float-1 3.4s ease-in-out infinite;
+}
+
+.animate-sticker-2 {
+  animation: sticker-float-2 4.2s ease-in-out infinite;
+}
+
+.animate-sticker-3 {
+  animation: sticker-float-3 3.6s ease-in-out infinite;
+}
+
+.animate-sticker-pulse {
+  animation: sticker-pulse 2.8s ease-in-out infinite;
+}
+
+/* Retro Interactive Micro-Elements */
+.retro-sticker {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+  user-select: none;
+}
+
+.retro-sticker:hover {
+  transform: scale(1.12) rotate(4deg);
+  box-shadow: 4px 4px 0px #17130F;
+}
+
+@keyframes flip-hint-pulse {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.06) translateY(-3px);
+  }
+}
+
+.animate-flip-hint {
+  animation: flip-hint-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes arrow-wiggle {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}
+
+.group:hover .animate-arrow-wiggle {
+  animation: arrow-wiggle 0.6s ease-in-out infinite;
+}
+
+/* Zipper Pull Tab Sway Animation */
+@keyframes pull-tab-sway {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+.animate-pull-sway {
+  transform-origin: top center;
+  animation: pull-tab-sway 2.5s ease-in-out infinite;
+}
+
+/* Subtle Bouncing Arrow Indicator for Scroll To Unzip */
+@keyframes unzip-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+.animate-unzip-bounce {
+  animation: unzip-bounce 1.6s ease-in-out infinite;
+}
+
+/* Perforated Section Divider */
+.retro-perforated-divider {
+  background-image: linear-gradient(to right, #17130F 50%, rgba(255, 255, 255, 0) 0%);
+  background-position: bottom;
+  background-size: 14px 2px;
+  background-repeat: repeat-x;
+}
+
+/* Prefers-reduced-motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .animate-id-float,
+  .animate-lanyard-sway,
+  .animate-id-shake,
+  .animate-id-jump,
+  .animate-title-line-1,
+  .animate-title-line-2,
+  .animate-title-line-3,
+  .animate-sticker-1,
+  .animate-sticker-2,
+  .animate-sticker-3,
+  .animate-sticker-pulse,
+  .animate-flip-hint,
+  .animate-pull-sway,
+  .animate-unzip-bounce {
+    animation: none !important;
+  }
+}
