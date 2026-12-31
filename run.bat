@@ -3,7 +3,7 @@ title Shri Kavin D K - Portfolio Dev Server
 cd /d "%~dp0"
 
 echo =======================================================
-echo   SHRI KAVIN D K - RETRO CREATIVE DEVELOPER PORTFOLIO
+echo   SHRI KAVIN D K - AI AND DATA SCIENCE PORTFOLIO
 echo =======================================================
 echo.
 echo Starting local development server...
@@ -23,4 +23,3 @@ if not exist "node_modules\" (
 
 call npm run dev -- --open
 pause
-

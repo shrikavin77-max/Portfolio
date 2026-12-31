@@ -1,176 +1,383 @@
-import React, { useState, useEffect, useRef } from 'react';
-import ThreeCanvas from './components/ThreeCanvas';
-import CustomCursor from './components/CustomCursor';
-import HudNav from './components/HudNav';
-import HeroSection from './components/HeroSection';
-import AboutSection from './components/AboutSection';
-import ProjectsSection from './components/ProjectsSection';
-import SkillsSection from './components/SkillsSection';
-import ExperienceSection from './components/ExperienceSection';
-import AchievementsSection from './components/AchievementsSection';
-import TerminalSection from './components/TerminalSection';
-import Footer from './components/Footer';
-import ProjectModal from './components/ProjectModal';
+import { lazy, Suspense, useEffect, useState } from 'react'
+import {
+  ArrowDown,
+  ArrowUpRight,
+  ArrowUp,
+  Download,
+  Sun,
+  Moon,
+  Menu,
+  X,
+  MapPin,
+  Mail,
+  Sparkles,
+  Command,
+  UserRound,
+} from 'lucide-react'
+import {
+  person,
+  skills,
+  jobs,
+  credential,
+  awardTitles,
+} from './data/portfolioData'
+import { projects } from './data/projects'
+import { GithubIcon, LinkedinIcon } from './components/Social'
+import { handleMagneticMove, handleMagneticLeave } from './utils/magnetic'
+import Projects from './components/Projects'
+import Activity from './components/Activity'
+import Manifold from './components/Manifold'
+const Overlay = lazy(() => import('./components/Overlay'))
+
+const year = new Date().getFullYear()
+const links = ['Home', 'Projects', 'About', 'Experience', 'Research', 'Contact']
+const system = matchMedia('(prefers-color-scheme: light)')
+const magnetic = {
+  onMouseMove: (e) => handleMagneticMove(e, 0.065),
+  onMouseLeave: handleMagneticLeave,
+}
+
+function useTheme() {
+  const [mode, setMode] = useState(
+    document.documentElement.dataset.theme || 'system',
+  )
+  const [systemLight, setSystemLight] = useState(system.matches)
+  useEffect(() => {
+    const update = () => setSystemLight(system.matches)
+    system.addEventListener('change', update)
+    return () => system.removeEventListener('change', update)
+  }, [])
+  const light = mode === 'system' ? systemLight : mode === 'light'
+  function change(next) {
+    document.documentElement.dataset.theme = next
+    setMode(next)
+    try {
+      localStorage.setItem('theme', next)
+    } catch {
+      /* Session-only preference */
+    }
+  }
+  return { mode, light, change }
+}
+
+function Header({ light, change, open }) {
+  const [menu, setMenu] = useState(false)
+  const [active, setActive] = useState('Home')
+  useEffect(() => {
+    const update = () =>
+      setActive(
+        window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 2
+          ? 'Contact'
+          : links
+              .filter(
+                (label) =>
+                  document
+                    .getElementById(label.toLowerCase())
+                    .getBoundingClientRect().top <= 150,
+              )
+              .at(-1) || 'Home',
+      )
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
+  return (
+    <header
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') {
+          setMenu(false)
+          document.querySelector('.menu').focus()
+        }
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setMenu(false)
+      }}
+    >
+      <div className="wrap bar">
+        <a className="logo" href="#home" onClick={() => setMenu(false)}>
+          <img width="43" height="30" src="./favicon.svg" alt="" />
+          Shri Kavin
+        </a>
+        <button
+          className="icon menu"
+          aria-label="Menu"
+          aria-expanded={menu}
+          aria-controls="nav"
+          onClick={() => setMenu(!menu)}
+        >
+          {menu ? <X /> : <Menu />}
+        </button>
+        <nav id="nav" className={menu ? 'shown' : ''}>
+          {links.map((label) => (
+            <a
+              key={label}
+              href={'#' + label.toLowerCase()}
+              aria-current={active === label ? 'location' : undefined}
+              onClick={() => setMenu(false)}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <div className="tools">
+          <button
+            className="icon command"
+            aria-label="Command palette"
+            title="Commands (Ctrl or ⌘ K)"
+            onClick={() => open('Commands')}
+          >
+            <Command />
+          </button>
+          <button
+            className="icon"
+            aria-label={'Switch to ' + (light ? 'dark' : 'light') + ' theme'}
+            onClick={() => change(light ? 'dark' : 'light')}
+          >
+            {light ? <Moon /> : <Sun />}
+          </button>
+          <button
+            className="btn small"
+            onClick={() => {
+              setMenu(false)
+              open('Recruiter view')
+            }}
+          >
+            <UserRound />
+            Recruiter view
+          </button>
+        </div>
+      </div>
+    </header>
+  )
+}
+
+function Hero({ light }) {
+  return (
+    <section id="home" className="hero">
+      <div className="wrap stage">
+        <div className="art">
+          <Manifold light={light} />
+        </div>
+        <div className="intro">
+          <div className="availability">
+            <i />
+            Open to internships &amp; research
+          </div>
+          <h1>
+            {person.name}
+            <span>.</span>
+          </h1>
+          <div className="role">{person.title}</div>
+          <p>
+            I build tools that protect private data in prompts and check whether
+            AI-generated SQL answers the right question.
+          </p>
+          <div className="actions">
+            <a className="btn primary" href="#projects" {...magnetic}>
+              View projects <ArrowDown />
+            </a>
+            <a
+              className="btn"
+              href="./Shri-Kavin-D-K.pdf"
+              download
+              {...magnetic}
+            >
+              <Download /> Résumé
+            </a>
+          </div>
+          <div className="social">
+            <a href={person.github} aria-label="GitHub">
+              <GithubIcon />
+            </a>
+            <a href={person.linkedin} aria-label="LinkedIn">
+              <LinkedinIcon />
+            </a>
+            <a href={'mailto:' + person.email} aria-label="Email Kavin">
+              <Mail />
+            </a>
+            <span>
+              <MapPin /> Coimbatore, India
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Background() {
+  return (
+    <>
+      <section className="wrap split" id="about">
+        <div>
+          <h2>About me</h2>
+          <p>
+            I’m studying artificial intelligence and data science at SKCET in
+            Coimbatore. I’m interested in how people can check the answers they
+            get from AI systems.
+          </p>
+          <p>
+            My projects explore questions like what leaves a device when a
+            prompt is sent, and whether a SQL query actually answers the
+            question someone asked.
+          </p>
+        </div>
+        <div>
+          <h3>Technical skills</h3>
+          {skills.map((group, i) => (
+            <details key={i}>
+              <summary>
+                {
+                  [
+                    'Programming',
+                    'AI & data science',
+                    'Web engineering',
+                    'Tools & platforms',
+                  ][i]
+                }
+              </summary>
+              <p>{group.join(' · ')}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+      <section className="wrap split" id="experience">
+        <div>
+          <h2>Experience &amp; education</h2>
+          <div className="timeline">
+            {jobs.map((job) => (
+              <article key={job.company}>
+                <small>Completed internship</small>
+                <h3>{job.role}</h3>
+                {job.company}
+                <p>{job.contributions[0]}</p>
+              </article>
+            ))}
+            <article>
+              <small>{person.batch}</small>
+              <h3>{person.degree}</h3>
+              {person.institution}
+              <p>CGPA {person.cgpa}</p>
+            </article>
+          </div>
+        </div>
+        <div>
+          <h3>Hackathons &amp; achievements</h3>
+          {awardTitles.map((title, i) => (
+            <article key={title}>
+              <strong>{title}</strong>
+              <p>
+                {i
+                  ? 'Advanced to the final round with the TRUSTDB-AI project.'
+                  : 'Contributed to AI architecture and prompt safety during a 36-hour team sprint.'}
+              </p>
+            </article>
+          ))}
+          <h3>Certification</h3>
+          <article>
+            {credential}
+            <p>IIT Madras · 2 academic credits</p>
+            <a
+              className="textlink"
+              href={
+                'mailto:' +
+                person.email +
+                '?subject=NPTEL%20certificate%20request'
+              }
+            >
+              Request certificate <ArrowUpRight />
+            </a>
+          </article>
+        </div>
+      </section>
+      <section className="wrap split" id="research">
+        <div>
+          <h2>Research notes</h2>
+          <p>
+            Open questions from my projects in trustworthy AI, simulation and
+            computer vision.
+          </p>
+        </div>
+        <div>
+          {projects.map((p) => (
+            <details key={p.id}>
+              <summary>{p.title}</summary>
+              <p>{p.note}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+      <Activity />
+    </>
+  )
+}
 
 export default function App() {
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [activeZone, setActiveZone] = useState(0);
-  const [activeProjectId, setActiveProjectId] = useState(null);
-  const [isMuted, setIsMuted] = useState(false);
-
-  // Section references for precise programmatic navigation
-  const heroRef = useRef(null);
-  const aboutRef = useRef(null);
-  const projectsRef = useRef(null);
-  const skillsRef = useRef(null);
-  const experienceRef = useRef(null);
-  const achievementsRef = useRef(null);
-  const terminalRef = useRef(null);
-
-  // Scroll listener for 1:1 camera waypoint lerping
+  const [overlay, open] = useState(null)
+  const theme = useTheme()
   useEffect(() => {
-    let ticking = false;
-
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-          const currentScroll = window.scrollY;
-          const progress = totalScroll > 0 ? Math.min(Math.max(currentScroll / totalScroll, 0), 1) : 0;
-          setScrollProgress(progress);
-
-          // Map progress to active zone index (0 through 6)
-          if (progress < 0.12) {
-            setActiveZone(0); // Hero
-          } else if (progress < 0.28) {
-            setActiveZone(1); // About
-          } else if (progress < 0.46) {
-            setActiveZone(2); // Projects
-          } else if (progress < 0.62) {
-            setActiveZone(3); // Skills
-          } else if (progress < 0.76) {
-            setActiveZone(4); // Experience
-          } else if (progress < 0.88) {
-            setActiveZone(5); // Achievements
-          } else {
-            setActiveZone(6); // Terminal / Contact
-          }
-
-          ticking = false;
-        });
-        ticking = true;
+    const key = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        open((current) => (current === 'Commands' ? null : 'Commands'))
       }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const scrollToZone = (zoneIndex) => {
-    const refs = [heroRef, aboutRef, projectsRef, skillsRef, experienceRef, achievementsRef, terminalRef];
-    const targetRef = refs[zoneIndex];
-    if (targetRef && targetRef.current) {
-      targetRef.current.scrollIntoView({ behavior: 'smooth' });
     }
-  };
-
+    document.addEventListener('keydown', key)
+    return () => document.removeEventListener('keydown', key)
+  }, [])
   return (
-    <div className="relative min-h-screen bg-[#FFF2DA] text-[#17130F] selection:bg-[#F47721] selection:text-[#FFF2DA] overflow-x-clip font-sans">
-      
-      {/* 1. Custom Retro Crosshair Cursor (Desktop Only) */}
-      <CustomCursor />
-
-      {/* 2. Top Semantic Header & Vintage Navigation Tabs */}
-      <HudNav
-        scrollProgress={scrollProgress}
-        activeZone={activeZone}
-        onNavigateZone={scrollToZone}
-        isMuted={isMuted}
-        setIsMuted={setIsMuted}
-      />
-
-      {/* 3. Persistent 3D WebGL Canvas Architecture */}
-      <ThreeCanvas
-        scrollProgress={scrollProgress}
-        onSelectProject={(id) => setActiveProjectId(id)}
-        activeProjectId={activeProjectId}
-      />
-
-      {/* 4. Retro Editorial Background Overlays */}
-      <div className="fixed inset-0 retro-stripes pointer-events-none z-0" aria-hidden="true" />
-      <div className="fixed inset-0 retro-halftone pointer-events-none z-0" aria-hidden="true" />
-
-      {/* 5. Semantic Main Landmark */}
-      <main className="relative z-10">
-        
-        {/* Zone 0: Hero & Identity */}
-        <div ref={heroRef} id="zone-0">
-          <HeroSection
-            onStartDescent={() => scrollToZone(1)}
-            onDirectUplink={() => scrollToZone(6)}
-          />
-        </div>
-
-        <div className="w-full max-w-5xl mx-auto my-4 h-1 retro-perforated-divider opacity-30 pointer-events-none" aria-hidden="true" />
-
-        {/* Zone 1: Biographical Dossier (About Section) */}
-        <div ref={aboutRef} id="zone-1">
-          <AboutSection />
-        </div>
-
-        <div className="w-full max-w-5xl mx-auto my-4 h-1 retro-perforated-divider opacity-30 pointer-events-none" aria-hidden="true" />
-
-        {/* Zone 2: Featured Work & Research Lab (Projects) */}
-        <div ref={projectsRef} id="zone-2">
-          <ProjectsSection
-            onSelectProject={(id) => setActiveProjectId(id)}
-            activeProjectId={activeProjectId}
-          />
-        </div>
-
-        <div className="w-full max-w-5xl mx-auto my-4 h-1 retro-perforated-divider opacity-30 pointer-events-none" aria-hidden="true" />
-
-        {/* Zone 3: Technical Arsenal & Research Matrix (Skills) */}
-        <div ref={skillsRef} id="zone-3">
-          <SkillsSection />
-        </div>
-
-        <div className="w-full max-w-5xl mx-auto my-4 h-1 retro-perforated-divider opacity-30 pointer-events-none" aria-hidden="true" />
-
-        {/* Zone 4: Internships & Verified Certifications */}
-        <div ref={experienceRef} id="zone-4">
-          <ExperienceSection />
-        </div>
-
-        <div className="w-full max-w-5xl mx-auto my-4 h-1 retro-perforated-divider opacity-30 pointer-events-none" aria-hidden="true" />
-
-        {/* Zone 5: Competitive Honors & Sprint Wins (Achievements - Unzip My Journey) */}
-        <div ref={achievementsRef} id="zone-5">
-          <AchievementsSection />
-        </div>
-
-        <div className="w-full max-w-5xl mx-auto my-4 h-1 retro-perforated-divider opacity-30 pointer-events-none" aria-hidden="true" />
-
-        {/* Zone 6: Command Uplink & Interactive Terminal */}
-        <div ref={terminalRef} id="zone-6">
-          <TerminalSection />
-        </div>
-
+    <>
+      <a className="skip" href="#projects">
+        Skip to projects
+      </a>
+      <Header {...theme} open={open} />
+      <main>
+        <Hero light={theme.light} />
+        <Projects open={open} />
+        <Background />
+        <section id="contact" className="wrap">
+          <h2>Let’s talk</h2>
+          <p>
+            For internships, research or project questions, email me directly.
+          </p>
+          <a className="textlink" href={'mailto:' + person.email}>
+            {person.email} <ArrowUpRight />
+          </a>
+        </section>
       </main>
-
-      {/* 6. Semantic Footer Element */}
-      <Footer onBackToTop={() => scrollToZone(0)} />
-
-      {/* 7. High-Tech Telemetry Modal for Projects */}
-      {activeProjectId && (
-        <ProjectModal
-          projectId={activeProjectId}
-          onClose={() => setActiveProjectId(null)}
-        />
+      <footer className="wrap">
+        © {year} {person.name}
+        <a href={person.github}>GitHub</a>
+        <a href={person.linkedin}>LinkedIn</a>
+        <label>
+          Theme{' '}
+          <select
+            value={theme.mode}
+            onChange={(e) => theme.change(e.target.value)}
+          >
+            {['system', 'dark', 'light'].map((m) => (
+              <option key={m}>{m}</option>
+            ))}
+          </select>
+        </label>
+        <a href="#home" aria-label="Back to top">
+          <ArrowUp />
+        </a>
+      </footer>
+      <button className="btn ask" onClick={() => open('Ask Kavin')}>
+        <Sparkles /> Ask Kavin
+      </button>
+      {overlay && (
+        <Suspense fallback={null}>
+          <Overlay
+            key={overlay.id || overlay}
+            value={overlay}
+            open={open}
+            links={links}
+          />
+        </Suspense>
       )}
-
-    </div>
-  );
+    </>
+  )
 }
