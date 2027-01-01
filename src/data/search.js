@@ -34,6 +34,23 @@ const records = [
   ]),
 ]
 
+const synonyms = {
+  work: 'experience',
+  worked: 'experience',
+  interned: 'intern',
+  study: 'college',
+  studie: 'college',
+  grade: 'cgpa',
+  mail: 'email',
+  reach: 'contact',
+  language: 'skills',
+  tech: 'technologies',
+  privacy: 'masking',
+  vision: 'vision',
+  database: 'sql',
+  research: 'project',
+  award: 'hackathon',
+}
 export function lookup(query) {
   const words =
     query
@@ -60,15 +77,32 @@ export function lookup(query) {
       ) || []
   return records
     .map(([title, body]) => {
+      const project = projects.find((p) => title === 'Project · ' + p.title)
+      const target =
+        project ||
+        (title.startsWith('Contact')
+          ? 'Contact'
+          : title.startsWith('Skills')
+            ? 'About'
+            : 'Experience')
+
       const content = (title + ' ' + body).toLowerCase()
       return {
         title,
         body,
-        score: words.filter((w) =>
-          content.includes(
-            w.startsWith('intern') ? 'intern' : w.replace(/s$/, ''),
-          ),
-        ).length,
+        target,
+        score: words.reduce((total, word) => {
+          const key = word.startsWith('intern')
+            ? 'intern'
+            : word.replace(/s$/, '')
+          const weight = (t) =>
+            title.toLowerCase().includes(t) ? 6 : content.includes(t) ? 2 : 0
+          return (
+            total +
+            (project?.stack.some((s) => s.toLowerCase() === key) ? 5 : 0) +
+            Math.max(weight(key), weight(synonyms[key] || word) * 0.75)
+          )
+        }, 0),
       }
     })
     .filter((r) => r.score)

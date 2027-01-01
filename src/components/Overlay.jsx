@@ -10,10 +10,25 @@ import {
 import { projects } from '../data/projects'
 import { lookup } from '../data/search'
 
-function Study({ project: p }) {
+export function Study({ project: p }) {
   const [index, set] = useState(0)
   return (
     <>
+      <button
+        className="textlink share"
+        onClick={async (e) => {
+          const url = location.origin + location.pathname + '#case-' + p.id
+          const button = e.currentTarget
+          try {
+            await navigator.clipboard.writeText(url)
+            button.textContent = 'Link copied'
+          } catch {
+            window.prompt('Copy project link', url)
+          }
+        }}
+      >
+        Copy link
+      </button>
       <small>{p.category}</small>
       <h3>Problem</h3>
       <p>{p.problem}</p>
@@ -28,7 +43,9 @@ function Study({ project: p }) {
           </button>
         ))}
       </div>
-      <p aria-live="polite">{p.steps[index][1]}</p>
+      <p key={index} className="stepnote" aria-live="polite">
+        {p.steps[index][1]}
+      </p>
       <h3>Technical stack</h3>
       <p>{p.stack.join(' · ')}</p>
       <h3>My contribution</h3>
@@ -41,11 +58,27 @@ function Study({ project: p }) {
       >
         {p.repo ? 'View repository' : 'Ask about HemoVision'} <ArrowUpRight />
       </a>
+      {p.source && (
+        <a className="textlink source" href={p.source}>
+          Inspect source <ArrowUpRight />
+        </a>
+      )}
+      {p.screenshots && (
+        <details>
+          <summary>Project screenshots</summary>
+          {p.screenshots.map(([label, url]) => (
+            <a className="gallery" key={url} href={url}>
+              {label} ↗
+              <img loading="lazy" src={url} alt={label + ' in NEURA-X'} />
+            </a>
+          ))}
+        </details>
+      )}
     </>
   )
 }
 
-function Recruiter() {
+export function Recruiter() {
   return (
     <>
       <h3>{person.name}</h3>
@@ -99,11 +132,14 @@ function Finder({ ask, links, open }) {
     (item.title || item).toLowerCase().includes(q.trim().toLowerCase()),
   )
   function go(item) {
-    if (links.includes(item) || item === 'GitHub') {
+    if (
+      links.includes(item) ||
+      (item === 'GitHub' && document.getElementById('github'))
+    ) {
       open(null)
       requestAnimationFrame(() => {
         location.hash = item.toLowerCase()
-        document.getElementById(item.toLowerCase()).scrollIntoView()
+        document.getElementById(item.toLowerCase())?.scrollIntoView()
       })
     } else open(item)
   }
@@ -132,16 +168,24 @@ function Finder({ ask, links, open }) {
       {ask ? (
         <div aria-live="polite">
           {!q ? (
-            ['Skills', 'Projects', 'Internships', 'Contact'].map((topic) => (
+            [
+              'Which projects use Python?',
+              'Where did Kavin intern?',
+              'What is his CGPA?',
+              'Contact',
+            ].map((topic) => (
               <button className="option" key={topic} onClick={() => set(topic)}>
                 {topic}
               </button>
             ))
           ) : hits.length ? (
-            hits.map(({ title, body }) => (
+            hits.map(({ title, body, target }) => (
               <article key={body}>
                 <strong>{title}</strong>
                 <p>{body}</p>
+                <button className="textlink" onClick={() => go(target)}>
+                  {target.title || target} <ArrowUpRight />
+                </button>
               </article>
             ))
           ) : (
@@ -185,7 +229,14 @@ export default function Overlay({ value, open, links }) {
     >
       <div className="content">
         <div className="row">
-          <h2 id="title">{value.title || value}</h2>
+          <h2
+            id="title"
+            style={{
+              viewTransitionName: value.id ? 'case-' + value.id : undefined,
+            }}
+          >
+            {value.title || value}
+          </h2>
           <button
             className="icon"
             aria-label="Close"

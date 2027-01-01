@@ -21,13 +21,7 @@ try {
     await page.goto('http://127.0.0.1:4190/')
     await page.waitForSelector('canvas')
     await page.evaluate(() => document.fonts.ready)
-    await page.waitForFunction(() =>
-      document
-        .querySelector('canvas')
-        .getContext('2d')
-        .getImageData(500, 500, 100, 100)
-        .data.some((x) => x),
-    )
+    await page.locator('.scope img').evaluate((el) => el.decode())
     const check = async () =>
       assert.ok(
         await page.evaluate(
@@ -53,7 +47,7 @@ try {
     await button('Switch to light theme').click()
     await page.reload()
     await button('Switch to dark theme').waitFor()
-    await page.locator('select').selectOption('system')
+    await page.locator('footer select').last().selectOption('system')
     await page.emulateMedia({ colorScheme: 'light' })
     await button('Switch to dark theme').click()
     const [download] = await Promise.all([
@@ -65,9 +59,50 @@ try {
       (await page.request.get(download.url())).headers()['content-type'],
       'application/pdf',
     )
-    await button('Recruiter view').click()
-    await page.waitForSelector('dialog')
+    const mode = page.getByLabel('Experience mode')
+    for (const v of ['Recruiter', 'Developer', 'Immersive']) {
+      await mode.selectOption(v)
+      await page
+        .locator(v === 'Immersive' ? '.scope img' : '.mode')
+        .first()
+        .waitFor()
+      await check()
+      if (width === 1440)
+        for (const theme of ['light', 'dark']) {
+          await page.locator('footer select').last().selectOption(theme)
+          await page.waitForTimeout(350)
+          await page.screenshot({ path: 'review/' + v + '-' + theme + '.png' })
+        }
+    }
+    await button('TRUSTDB-AI').click()
+    await page.waitForSelector('canvas[data-ready]')
+    await page.locator('.caption button').click()
+    await page.locator('dialog').waitFor()
+    assert.ok(page.url().endsWith('#case-trust'))
     await page.keyboard.press('Escape')
+    await page.locator('textarea').fill('hello@example.org')
+    assert.equal(
+      await page.locator('output').first().textContent(),
+      '[EMAIL 1]',
+    )
+    if (width === 1440) {
+      await page.locator('#lab').scrollIntoViewIfNeeded()
+      await page.screenshot({ path: 'review/lab.png' })
+      await page.getByRole('slider').fill('1')
+      assert.match(
+        await page.locator('output').last().textContent(),
+        /Undefined/,
+      )
+      await page
+        .locator('#atlas')
+        .getByText('Hack With AmyPo', { exact: true })
+        .click()
+      assert.equal(await page.locator('.network li').count(), 1)
+      await page.locator('.network button').click()
+      await page.waitForSelector('dialog')
+      await page.keyboard.press('Escape')
+    }
+    await page.locator('.logo').click()
     if (width <= 1020) await button('Menu').click()
     await page.locator('nav a[href="#projects"]').click()
     await page.waitForURL('**/#projects')
@@ -77,9 +112,12 @@ try {
     await button('Data systems').click()
     assert.equal(await page.locator('.card').count(), 1)
     await page.locator('.card').click()
-    await page.locator('.steps button').nth(1).click()
+    await page.locator('dialog .steps button').nth(1).click()
     assert.equal(
-      await page.locator('.steps button').nth(1).getAttribute('aria-pressed'),
+      await page
+        .locator('dialog .steps button')
+        .nth(1)
+        .getAttribute('aria-pressed'),
       'true',
     )
     await page.keyboard.press('Escape')
@@ -111,6 +149,19 @@ try {
     await page.close()
     console.log(width, 'passed')
   }
+  const live = await browser.newPage({ reducedMotion: 'no-preference' })
+  live.setDefaultTimeout(6000)
+  live.on('pageerror', (e) => errors.push(e.message))
+  await live.goto('http://127.0.0.1:4190/#case-thermal')
+  await live.waitForSelector('dialog')
+  await live.keyboard.press('Escape')
+  await live.locator('.card').first().click()
+  await live.waitForSelector('dialog')
+  await live.keyboard.press('Escape')
+  await live.getByLabel('Experience mode').selectOption('Developer')
+  await live.reload()
+  await live.getByText('Engineering index', { exact: false }).first().waitFor()
+  await live.close()
   assert.deepEqual(errors, [])
 } finally {
   await browser.close()

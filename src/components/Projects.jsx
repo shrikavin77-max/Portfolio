@@ -1,3 +1,4 @@
+import { flushSync } from 'react-dom'
 import { useState } from 'react'
 import { ArrowUpRight, Search, Check, SlidersHorizontal } from 'lucide-react'
 import { projects } from '../data/projects'
@@ -141,10 +142,34 @@ export default function Projects({ open }) {
       )}
       <div className="cards">
         {results.map((p) => (
-          <button key={p.id} className={'card ' + p.id} onClick={() => open(p)}>
+          <button
+            key={p.id}
+            className={'card ' + p.id}
+            onClick={async (e) => {
+              if (
+                !document.startViewTransition ||
+                document.documentElement.dataset.motion === 'Static'
+              ) {
+                open(p)
+                return
+              }
+              const label = e.currentTarget.querySelector('strong')
+              await import('./Overlay')
+              document
+                .startViewTransition(() => {
+                  label.style.viewTransitionName = 'none'
+                  flushSync(() => open(p))
+                })
+                .finished.finally(() => {
+                  label.style.viewTransitionName = 'case-' + p.id
+                })
+            }}
+          >
             <Blueprint id={p.id} />
             <small>{p.category}</small>
-            <strong>{p.title}</strong>
+            <strong style={{ viewTransitionName: 'case-' + p.id }}>
+              {p.title}
+            </strong>
             <span>{p.summary}</span>
             <b>
               Case study <ArrowUpRight />

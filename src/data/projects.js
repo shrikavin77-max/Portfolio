@@ -1,8 +1,12 @@
 import { person } from './portfolioData.js'
 
+/** @type {import('./schema').Project[]} */
 export const projects = [
   {
     id: 'prompt',
+    source:
+      person.github +
+      '/PromptShield-AI/blob/d12db13b2fecd55909de86946af3d550eb4e3f62/PromptShield-AI/backend/masking_engine.py',
     title: 'PromptShield AI',
     category: 'AI safety',
     summary: 'A privacy firewall for LLM prompts.',
@@ -33,6 +37,19 @@ export const projects = [
   },
   {
     id: 'trust',
+    source:
+      person.github +
+      '/NeuraX_TrustDBAi_Final/blob/ddb5bf7e497daaf19bb3b600cf9291ea3e754d84/backend/app/core/answer_verifier.py',
+    screenshots: [
+      [
+        'Database overview',
+        'https://raw.githubusercontent.com/shrikavin77-max/NeuraX_TrustDBAi_Final/ddb5bf7e497daaf19bb3b600cf9291ea3e754d84/docs/royal/dark-overview.png',
+      ],
+      [
+        'Answer evidence',
+        'https://raw.githubusercontent.com/shrikavin77-max/NeuraX_TrustDBAi_Final/ddb5bf7e497daaf19bb3b600cf9291ea3e754d84/docs/royal/dark-evidence.png',
+      ],
+    ],
     title: 'TRUSTDB-AI',
     category: 'Data systems',
     summary: 'A database assistant that checks its own SQL.',
@@ -58,6 +75,9 @@ export const projects = [
   },
   {
     id: 'thermal',
+    source:
+      person.github +
+      '/Thermo_Bloom/blob/31603d2781bb14a6fffa95706905ec94a06129c9/backend/thermal_engine.py',
     title: 'Thermo Bloom',
     category: 'Simulation',
     summary: 'A digital twin for data center heat recovery.',

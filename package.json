@@ -10,7 +10,8 @@
     "lint": "oxlint src tests",
     "preview": "vite preview --open",
     "test": "node --test tests/*.test.js",
-    "browser": "node tests/browser.mjs"
+    "browser": "node tests/browser.mjs",
+    "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.2",
@@ -25,6 +26,7 @@
     "oxlint": "^1.89.0",
     "playwright-core": "^1.66.1",
     "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
     "vite": "^8.3.5"
   }
 }

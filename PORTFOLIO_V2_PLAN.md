@@ -14,3 +14,7 @@
 2. Migrate projects, case studies, academic and career records, honors, research questions and public repo activity. Keep team credit explicit and omit unsupported performance claims.
 3. Add local search, command palette, recruiter summary, metadata and motion safeguards. Remove retired dependencies and obsolete assets.
 4. Validate lint, production build, responsive browser flows, reduced motion, mobile Lighthouse and screenshots. Document local review and prepare a PR without publishing the site.
+
+## V3 implementation update
+
+V2 baseline 19776cd provided the case data and worker projection. V3 replaced decorative tilt alone with selectable geometry, added persistent presentation modes and a lab, ranked the local index and attached sources. The follow-up optimization pass moved startup geometry into responsive projections. See [the capability report](PORTFOLIO_V3_CAPABILITY_REPORT.md) and [browser results](review/VALIDATION.md). Draft PR #1 remains the review path.

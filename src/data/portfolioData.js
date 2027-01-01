@@ -1,3 +1,4 @@
+/** @type {import('./schema').Profile} */
 export const person = {
   name: 'Shri Kavin D K',
   title: 'AI & Data Science Student',
@@ -44,6 +45,7 @@ export const skills = [
   ],
 ]
 
+/** @type {import('./schema').Position[]} */
 export const jobs = [
   {
     company: 'Thirenex',
@@ -71,3 +73,17 @@ export const awardTitles = [
 ]
 
 export const credential = 'NPTEL Python for Data Science — Elite Credential'
+
+/** @type {import('./schema').RecordItem[]} */
+export const publications = []
+/** @type {import('./schema').RecordItem[]} */
+export const certifications = [
+  { title: credential, detail: 'IIT Madras · 2 academic credits' },
+]
+export const achievements = awardTitles.map((title, i) => ({
+  title,
+  detail: [
+    'Contributed to AI architecture and prompt safety during a 36-hour team sprint.',
+    'Advanced to the final round with the TRUSTDB-AI project.',
+  ][i],
+}))

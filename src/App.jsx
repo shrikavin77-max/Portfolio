@@ -12,14 +12,14 @@ import {
   Mail,
   Sparkles,
   Command,
-  UserRound,
 } from 'lucide-react'
 import {
   person,
   skills,
   jobs,
-  credential,
-  awardTitles,
+  certifications,
+  achievements,
+  publications,
 } from './data/portfolioData'
 import { projects } from './data/projects'
 import { GithubIcon, LinkedinIcon } from './components/Social'
@@ -27,10 +27,24 @@ import { handleMagneticMove, handleMagneticLeave } from './utils/magnetic'
 import Projects from './components/Projects'
 import Activity from './components/Activity'
 import Manifold from './components/Manifold'
+const Modes = lazy(() => import('./components/Modes'))
+const Lab = lazy(() => import('./components/Lab'))
+const Graph = lazy(() =>
+  import('./components/Lab').then((m) => ({ default: m.Graph })),
+)
 const Overlay = lazy(() => import('./components/Overlay'))
 
 const year = new Date().getFullYear()
-const links = ['Home', 'Projects', 'About', 'Experience', 'Research', 'Contact']
+const links = [
+  'Home',
+  'Projects',
+  'Lab',
+  'Atlas',
+  'About',
+  'Experience',
+  'Research',
+  'Contact',
+]
 const system = matchMedia('(prefers-color-scheme: light)')
 const magnetic = {
   onMouseMove: (e) => handleMagneticMove(e, 0.065),
@@ -60,28 +74,29 @@ function useTheme() {
   return { mode, light, change }
 }
 
-function Header({ light, change, open }) {
+function Header({ light, change, open, view, switchView, links }) {
   const [menu, setMenu] = useState(false)
   const [active, setActive] = useState('Home')
   useEffect(() => {
     const update = () =>
       setActive(
-        window.innerHeight + window.scrollY >=
-          document.documentElement.scrollHeight - 2
+        window.scrollY > 0 &&
+          window.innerHeight + window.scrollY >=
+            document.documentElement.scrollHeight - 2
           ? 'Contact'
           : links
               .filter(
                 (label) =>
                   document
                     .getElementById(label.toLowerCase())
-                    .getBoundingClientRect().top <= 150,
+                    ?.getBoundingClientRect().top <= 150,
               )
               .at(-1) || 'Home',
       )
     update()
     window.addEventListener('scroll', update, { passive: true })
     return () => window.removeEventListener('scroll', update)
-  }, [])
+  }, [links])
   return (
     <header
       onKeyDown={(e) => {
@@ -136,30 +151,31 @@ function Header({ light, change, open }) {
           >
             {light ? <Moon /> : <Sun />}
           </button>
-          <button
-            className="btn small"
-            onClick={() => {
+          <select
+            aria-label="Experience mode"
+            value={view}
+            onChange={(e) => {
               setMenu(false)
-              open('Recruiter view')
+              switchView(e.target.value)
             }}
           >
-            <UserRound />
-            Recruiter view
-          </button>
+            {['Immersive', 'Recruiter', 'Developer'].map((v) => (
+              <option key={v}>{v}</option>
+            ))}
+          </select>
         </div>
       </div>
     </header>
   )
 }
 
-function Hero({ light }) {
+function Hero({ light, quality, open }) {
   return (
     <section id="home" className="hero">
       <div className="wrap stage">
-        <div className="art">
-          <Manifold light={light} />
-        </div>
+        <Manifold light={light} quality={quality} open={open} />
         <div className="intro">
+          <small className="edition">Intelligence Atlas</small>
           <div className="availability">
             <i />
             Open to internships &amp; research
@@ -168,10 +184,14 @@ function Hero({ light }) {
             {person.name}
             <span>.</span>
           </h1>
-          <div className="role">{person.title}</div>
+          <div className="role">
+            Engineering intelligence.
+            <br />
+            Designing trust.
+          </div>
           <p>
-            I build tools that protect private data in prompts and check whether
-            AI-generated SQL answers the right question.
+            AI &amp; Data Science student at SKCET. I build tools for prompt
+            privacy and trustworthy database answers.
           </p>
           <div className="actions">
             <a className="btn primary" href="#projects" {...magnetic}>
@@ -264,35 +284,38 @@ function Background() {
         </div>
         <div>
           <h3>Hackathons &amp; achievements</h3>
-          {awardTitles.map((title, i) => (
-            <article key={title}>
-              <strong>{title}</strong>
-              <p>
-                {i
-                  ? 'Advanced to the final round with the TRUSTDB-AI project.'
-                  : 'Contributed to AI architecture and prompt safety during a 36-hour team sprint.'}
-              </p>
+          {achievements.map((a) => (
+            <article key={a.title}>
+              <strong>{a.title}</strong>
+              <p>{a.detail}</p>
             </article>
           ))}
           <h3>Certification</h3>
-          <article>
-            {credential}
-            <p>IIT Madras · 2 academic credits</p>
-            <a
-              className="textlink"
-              href={
-                'mailto:' +
-                person.email +
-                '?subject=NPTEL%20certificate%20request'
-              }
-            >
-              Request certificate <ArrowUpRight />
-            </a>
-          </article>
+          {certifications.map((c) => (
+            <article key={c.title}>
+              {c.title}
+              <p>{c.detail}</p>
+              <a
+                className="textlink"
+                href={
+                  c.url ||
+                  'mailto:' + person.email + '?subject=Certificate%20request'
+                }
+              >
+                {c.url ? 'Verify certificate' : 'Request certificate'}{' '}
+                <ArrowUpRight />
+              </a>
+            </article>
+          ))}
         </div>
       </section>
       <section className="wrap split" id="research">
         <div>
+          {publications.map((p) => (
+            <a key={p.title} href={p.url}>
+              {p.title}
+            </a>
+          ))}
           <h2>Research notes</h2>
           <p>
             Open questions from my projects in trustworthy AI, simulation and
@@ -313,14 +336,90 @@ function Background() {
   )
 }
 
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+const devLinks = ['Home', 'Projects', 'Lab', 'Atlas', 'Contact'],
+  quickLinks = ['Home', 'Projects', 'Contact']
+function caseFromHash() {
+  return projects.find((p) => location.hash === '#case-' + p.id) || null
+}
+function read(key, values) {
+  try {
+    const saved = localStorage.getItem(key)
+    if (values.includes(saved)) return saved
+  } catch {}
+  return values[0]
+}
+function save(key, value) {
+  try {
+    localStorage.setItem(key, value)
+  } catch {}
+}
 export default function App() {
-  const [overlay, open] = useState(null)
+  const [view, setView] = useState(() =>
+    read('view', ['Immersive', 'Developer', 'Recruiter']),
+  )
+  const [quality, setQuality] = useState(() =>
+    read('graphics', ['Auto', 'High', 'Balanced', 'Static']),
+  )
+  const [reduce, setReduce] = useState(motion.matches)
+  const effective = reduce
+    ? 'Static'
+    : quality === 'Auto'
+      ? navigator.connection?.saveData
+        ? 'Static'
+        : navigator.hardwareConcurrency <= 4
+          ? 'Balanced'
+          : 'High'
+      : quality
+  const menu =
+    view === 'Immersive' ? links : view === 'Developer' ? devLinks : quickLinks
+  const [overlay, setOverlay] = useState(caseFromHash)
+  function open(value) {
+    if (value === 'GitHub' && view !== 'Immersive') {
+      window.location.assign(person.github)
+      return
+    }
+    if (
+      (value === 'About' || value === 'Experience') &&
+      !menu.includes(value)
+    ) {
+      setOverlay('Recruiter view')
+      return
+    }
+
+    if (value?.id) history.pushState(null, '', '#case-' + value.id)
+    else if (caseFromHash())
+      history.replaceState(null, '', location.pathname + location.search)
+    setOverlay(value)
+  }
+  function switchView(value) {
+    setView(value)
+    save('view', value)
+    history.replaceState(null, '', '#home')
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+  useEffect(() => {
+    const sync = () => setOverlay(caseFromHash())
+    const update = () => setReduce(motion.matches)
+    window.addEventListener('hashchange', sync)
+    motion.addEventListener('change', update)
+    return () => {
+      window.removeEventListener('hashchange', sync)
+      motion.removeEventListener('change', update)
+    }
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.dataset.motion = effective
+  }, [effective])
   const theme = useTheme()
   useEffect(() => {
     const key = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
-        open((current) => (current === 'Commands' ? null : 'Commands'))
+        if (caseFromHash())
+          history.replaceState(null, '', location.pathname + location.search)
+        setOverlay((current) => (current === 'Commands' ? null : 'Commands'))
       }
     }
     document.addEventListener('keydown', key)
@@ -331,25 +430,63 @@ export default function App() {
       <a className="skip" href="#projects">
         Skip to projects
       </a>
-      <Header {...theme} open={open} />
-      <main>
-        <Hero light={theme.light} />
-        <Projects open={open} />
-        <Background />
-        <section id="contact" className="wrap">
-          <h2>Let’s talk</h2>
-          <p>
-            For internships, research or project questions, email me directly.
+      <Header
+        {...theme}
+        open={open}
+        view={view}
+        switchView={switchView}
+        links={menu}
+      />
+      <Suspense
+        fallback={
+          <p className="wrap" role="status">
+            Opening {view}…
           </p>
-          <a className="textlink" href={'mailto:' + person.email}>
-            {person.email} <ArrowUpRight />
-          </a>
-        </section>
-      </main>
+        }
+      >
+        {view !== 'Immersive' ? (
+          <Modes mode={view} open={open} />
+        ) : (
+          <main>
+            <Hero light={theme.light} open={open} quality={effective} />
+            <Projects open={open} />
+            <Suspense fallback={null}>
+              <Lab open={open} />
+              <Graph open={open} />
+            </Suspense>
+            <Background />
+            <section id="contact" className="wrap">
+              <h2>Let’s talk</h2>
+              <p>
+                For internships, research or project questions, email me
+                directly.
+              </p>
+              <a className="textlink" href={'mailto:' + person.email}>
+                {person.email} <ArrowUpRight />
+              </a>
+            </section>
+          </main>
+        )}
+      </Suspense>
       <footer className="wrap">
         © {year} {person.name}
         <a href={person.github}>GitHub</a>
         <a href={person.linkedin}>LinkedIn</a>
+        <label>
+          Motion{' '}
+          <select
+            aria-label="Animation quality"
+            value={quality}
+            onChange={(e) => {
+              setQuality(e.target.value)
+              save('graphics', e.target.value)
+            }}
+          >
+            {['Auto', 'High', 'Balanced', 'Static'].map((v) => (
+              <option key={v}>{v}</option>
+            ))}
+          </select>
+        </label>
         <label>
           Theme{' '}
           <select
@@ -374,7 +511,7 @@ export default function App() {
             key={overlay.id || overlay}
             value={overlay}
             open={open}
-            links={links}
+            links={menu}
           />
         </Suspense>
       )}

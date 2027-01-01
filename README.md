@@ -1,6 +1,10 @@
-# Shri Kavin D K · AI & Data Science
+# Intelligence Atlas · Shri Kavin D K
 
 A React 19 and Vite 8 portfolio for reviewing engineering projects, research questions, education, internships and recognition.
+
+Choose Immersive to explore the point formations, local lab and knowledge graph. Recruiter presents the essentials and résumé. Developer exposes architecture, source references and a Lighthouse snapshot. The mode selector persists between visits. Ctrl/Cmd + K opens navigation and Ask Kavin searches local records.
+
+[Watch the explorer](review/atlas.mp4) · [Compare modes](review/VALIDATION.md) · [Required content](CONTENT_REQUIRED.md)
 
 ## Local review
 
@@ -15,6 +19,7 @@ For a production check, stop the development server and run the following comman
 
 ```sh
 npm run lint
+npm run typecheck
 npm test
 npm run build
 npm run browser
@@ -27,8 +32,8 @@ The browser suite uses installed Google Chrome through Playwright Core, reserves
 
 - `src/App.jsx` holds the semantic page, media preference handling and section navigation. The footer restores system mode. Inter is self-hosted. Color, spacing and reduced-motion rules live in `src/index.css`.
 - `src/data/` contains personal records, case studies and the keyword index. Ask Kavin searches local records only. No conversation leaves the page. Any future model credentials must stay on a backend.
-- `src/components/Projects.jsx` filters the work and renders inline diagrams. The lazy native dialog in `Overlay.jsx` handles case studies, architecture steps, recruiter view, local search and Ctrl/Cmd + K navigation.
-- `Manifold.jsx` requests a projected point cloud from a short-lived canvas worker. Pointer tilt is optional. The HTML works without GPU acceleration or WebGL.
+- `src/components/Projects.jsx` filters the work and renders inline diagrams. The native dialog in `Overlay.jsx` handles case studies, architecture steps, quick summaries, local search and Ctrl/Cmd + K navigation. Modes.jsx hosts the full recruiter and developer presentations.
+- `Manifold.jsx` shows a responsive projection and starts a canvas worker when a project is selected. Pointer tilt is optional. The HTML works without GPU acceleration or WebGL.
 - `Activity.jsx` loads recent public non-fork repositories from GitHub near the viewport. Rate limits and network errors leave the profile link and retry available.
 - Contact and certificate requests use the visitor’s email client. The site has no delivery backend. The PDF is a static snapshot assembled from portfolio information. Review and replace it alongside future content changes.
 
@@ -37,5 +42,9 @@ The browser suite uses installed Google Chrome through Playwright Core, reserves
 Vite uses a relative base and fragment navigation. After approval, build and upload the contents of `dist/` as a Pages artifact using the repository’s configured publishing workflow, or publish those contents to the root of a dedicated Pages branch and select that branch in Settings → Pages. Do not publish the source tree. No deployment runs from this project’s npm scripts.
 
 The canonical URL, structured data, Open Graph URLs and sitemap assume `https://shrikavin77-max.github.io/Portfolio/`. Adjust them together for a custom domain. Crawlers read robots.txt at the host root, so a project subdirectory cannot set host-wide rules.
+
+## Engineering notes
+
+[Design system](PORTFOLIO_V3_DESIGN_SYSTEM.md) · [Architecture](PORTFOLIO_V3_ARCHITECTURE.md) · [Motion](PORTFOLIO_V3_ANIMATION_SYSTEM.md) · [Capability report](PORTFOLIO_V3_CAPABILITY_REPORT.md)
 
 See [the audit and milestones](PORTFOLIO_V2_PLAN.md), [desktop](review/1440.png), [mobile](review/390.png) and [project gallery](review/projects.png).
