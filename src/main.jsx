@@ -9,3 +9,4 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>,
 )
 import './atlas.css'
+import './exhibition.css'

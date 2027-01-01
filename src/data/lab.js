@@ -27,3 +27,28 @@ export function evaluate(threshold) {
   }
   return counts
 }
+
+export const readings = [24, 48, 70, 83]
+export function inspectQuery(input) {
+  const parsed =
+    /^select\s+(avg|min|max)\s*\(\s*([a-z_]+)\s*\)\s+from\s+([a-z_]+)\s*;?$/i.exec(
+      input.trim(),
+    )
+  if (!parsed) return 'Unsupported syntax. Try SELECT AVG(load) FROM readings.'
+  const [, op, column, table] = parsed.map((s) => s.toLowerCase())
+  if (table !== 'readings' || column !== 'load')
+    return 'Schema mismatch. Only readings.load exists.'
+  const value =
+    op === 'avg'
+      ? readings.reduce((sum, n) => sum + n, 0) / readings.length
+      : Math[op](...readings)
+  return (
+    value +
+    '% · ' +
+    (op === 'avg'
+      ? 'Intent matches. The sum of all loads is divided by four.'
+      : 'Intent mismatch. ' +
+        op.toUpperCase() +
+        ' returns one extreme, while the question asks for the average.')
+  )
+}

@@ -1,5 +1,6 @@
 import { flushSync } from 'react-dom'
-import { useState } from 'react'
+import Manifold from './Manifold'
+import { useEffect, useState, useRef } from 'react'
 import { ArrowUpRight, Search, Check, SlidersHorizontal } from 'lucide-react'
 import { projects } from '../data/projects'
 
@@ -82,7 +83,7 @@ function Blueprint({ id }) {
   )
 }
 
-export default function Projects({ open }) {
+export default function Projects({ open, light, quality }) {
   const [filter, setFilter] = useState('All')
   const [query, setQuery] = useState('')
   const [show, toggle] = useState(false)
@@ -94,6 +95,34 @@ export default function Projects({ open }) {
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
   )
+  const rail = useRef(null)
+  const [active, focus] = useState(null)
+  useEffect(() => {
+    const parent = rail.current
+    let frame
+    function update() {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        const items = Array.from(parent.children)
+        const distance = (el) =>
+          Math.abs(
+            el.getBoundingClientRect().top +
+              el.offsetHeight / 2 -
+              innerHeight * 0.54,
+          )
+        focus(items.sort((a, b) => distance(a) - distance(b))[0]?.dataset.id)
+      })
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [filter, query])
+  const chapter = results.find((p) => p.id === active) || results[0]
   function clear() {
     setFilter('All')
     setQuery('')
@@ -102,7 +131,7 @@ export default function Projects({ open }) {
     <section className="wrap" id="projects">
       <div className="row">
         <h2>
-          Featured projects<span>.</span>
+          Selected work<span>.</span>
         </h2>
         <button
           className="btn small"
@@ -140,42 +169,77 @@ export default function Projects({ open }) {
           ))}
         </div>
       )}
-      <div className="cards">
-        {results.map((p) => (
-          <button
-            key={p.id}
-            className={'card ' + p.id}
-            onClick={async (e) => {
-              if (
-                !document.startViewTransition ||
-                document.documentElement.dataset.motion === 'Static'
-              ) {
-                open(p)
-                return
-              }
-              const label = e.currentTarget.querySelector('strong')
-              await import('./Overlay')
-              document
-                .startViewTransition(() => {
-                  label.style.viewTransitionName = 'none'
-                  flushSync(() => open(p))
+      <div className="story">
+        {chapter && (
+          <aside aria-hidden="true">
+            <Manifold chapter={chapter} quality={quality} light={light} />
+          </aside>
+        )}
+        <div className="cards" ref={rail}>
+          {results.map((p) => (
+            <button
+              key={p.id}
+              data-id={p.id}
+              aria-current={chapter === p ? 'step' : undefined}
+              className={'card ' + p.id}
+              onClick={async (e) => {
+                const source = e.currentTarget.querySelector('strong')
+                if (
+                  document.documentElement.dataset.motion === 'Static' ||
+                  !source.animate
+                ) {
+                  open(p)
+                  return
+                }
+                await import('./Overlay')
+                if (!source.isConnected) return
+                const origin = source.getBoundingClientRect()
+                flushSync(() => open(p))
+                requestAnimationFrame(() => {
+                  const title = document.querySelector('dialog #title')
+                  if (!title || title.textContent !== p.title) return
+                  const end = title.getBoundingClientRect()
+                  const dx = origin.left - end.left,
+                    dy = origin.top - end.top
+                  const scale = origin.width / end.width
+                  const dialog = title.closest('dialog')
+                  dialog.animate(
+                    [
+                      {
+                        transform:
+                          'translate(' + dx + 'px,' + dy + 'px) scale(.86)',
+                        opacity: 0.25,
+                      },
+                      { transform: 'none', opacity: 1 },
+                    ],
+                    { duration: 430, easing: 'cubic-bezier(.16,1,.3,1)' },
+                  )
+                  title.animate(
+                    [
+                      { transform: 'scale(' + Math.min(scale, 1.5) + ')' },
+                      { transform: 'none' },
+                    ],
+                    { duration: 420, easing: 'ease-out' },
+                  )
                 })
-                .finished.finally(() => {
-                  label.style.viewTransitionName = 'case-' + p.id
-                })
-            }}
-          >
-            <Blueprint id={p.id} />
-            <small>{p.category}</small>
-            <strong style={{ viewTransitionName: 'case-' + p.id }}>
-              {p.title}
-            </strong>
-            <span>{p.summary}</span>
-            <b>
-              Case study <ArrowUpRight />
-            </b>
-          </button>
-        ))}
+              }}
+            >
+              <Blueprint id={p.id} />
+              <small>
+                0{projects.indexOf(p) + 1}　/　{p.category}
+              </small>
+              <strong>{p.title}</strong>
+              <span>{p.summary}</span>
+              <span className="question">{p.problem}</span>
+              <span className="toolsUsed">
+                {p.stack.slice(0, 3).join('  ·  ')}
+              </span>
+              <b>
+                Case study <ArrowUpRight />
+              </b>
+            </button>
+          ))}
+        </div>
       </div>
       {!results.length && (
         <p role="status">

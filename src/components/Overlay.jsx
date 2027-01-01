@@ -229,14 +229,7 @@ export default function Overlay({ value, open, links }) {
     >
       <div className="content">
         <div className="row">
-          <h2
-            id="title"
-            style={{
-              viewTransitionName: value.id ? 'case-' + value.id : undefined,
-            }}
-          >
-            {value.title || value}
-          </h2>
+          <h2 id="title">{value.title || value}</h2>
           <button
             className="icon"
             aria-label="Close"
@@ -246,7 +239,24 @@ export default function Overlay({ value, open, links }) {
           </button>
         </div>
         {value.id ? (
-          <Study project={value} />
+          <>
+            <Study project={value} />
+            <div className="chapterJump">
+              {[-1, 1].map((dir) => {
+                const next =
+                  projects[
+                    (projects.indexOf(value) + projects.length + dir) %
+                      projects.length
+                  ]
+                return (
+                  <button key={dir} onClick={() => open(next)}>
+                    <small>{dir < 0 ? '← Previous' : 'Next →'}</small>
+                    {next.title}
+                  </button>
+                )
+              })}
+            </div>
+          </>
         ) : value === 'Recruiter view' ? (
           <Recruiter />
         ) : (

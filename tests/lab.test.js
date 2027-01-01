@@ -27,3 +27,19 @@ test('ranked discovery supports synonyms and navigation targets', () => {
   assert.equal(lookup('grades')[0].target, 'Experience')
   assert.equal(lookup('SQL')[0].target.id, 'trust')
 })
+import { inspectQuery } from '../src/data/lab.js'
+test('synthetic query checks grammar, schema and intent separately', () => {
+  assert.match(
+    inspectQuery(' SELECT AVG(load) FROM readings; '),
+    /56.25% · Intent matches/,
+  )
+  assert.match(
+    inspectQuery('SELECT min(load) FROM readings'),
+    /24% · Intent mismatch/,
+  )
+  assert.match(inspectQuery('SELECT MAX(x) FROM readings'), /Schema mismatch/)
+  assert.match(
+    inspectQuery('SELECT AVG(load) FROM readings; SELECT 1'),
+    /Unsupported syntax/,
+  )
+})

@@ -1,5 +1,7 @@
 # Intelligence Atlas · Shri Kavin D K
 
+**V3.1** · [Implementation and before/after comparison](PORTFOLIO_V3_1.md) · [WebGL preview](review/webgl.png) · [Mobile recording](review/mobile.mp4)
+
 A React 19 and Vite 8 portfolio for reviewing engineering projects, research questions, education, internships and recognition.
 
 Choose Immersive to explore the point formations, local lab and knowledge graph. Recruiter presents the essentials and résumé. Developer exposes architecture, source references and a Lighthouse snapshot. The mode selector persists between visits. Ctrl/Cmd + K opens navigation and Ask Kavin searches local records.
@@ -23,6 +25,8 @@ npm run typecheck
 npm test
 npm run build
 npm run browser
+node node_modules/playwright-core/cli.js install chromium firefox webkit
+npm run cross
 npm run preview
 ```
 
@@ -33,7 +37,7 @@ The browser suite uses installed Google Chrome through Playwright Core, reserves
 - `src/App.jsx` holds the semantic page, media preference handling and section navigation. The footer restores system mode. Inter is self-hosted. Color, spacing and reduced-motion rules live in `src/index.css`.
 - `src/data/` contains personal records, case studies and the keyword index. Ask Kavin searches local records only. No conversation leaves the page. Any future model credentials must stay on a backend.
 - `src/components/Projects.jsx` filters the work and renders inline diagrams. The native dialog in `Overlay.jsx` handles case studies, architecture steps, quick summaries, local search and Ctrl/Cmd + K navigation. Modes.jsx hosts the full recruiter and developer presentations.
-- `Manifold.jsx` shows a responsive projection and starts a canvas worker when a project is selected. Pointer tilt is optional. The HTML works without GPU acceleration or WebGL.
+- `Manifold.jsx` uses responsive stills, a lazy WebGL2 renderer and a canvas worker fallback. Scroll position selects the current chapter. The HTML works without GPU acceleration or WebGL.
 - `Activity.jsx` loads recent public non-fork repositories from GitHub near the viewport. Rate limits and network errors leave the profile link and retry available.
 - Contact and certificate requests use the visitor’s email client. The site has no delivery backend. The PDF is a static snapshot assembled from portfolio information. Review and replace it alongside future content changes.
 
@@ -43,7 +47,7 @@ Vite uses a relative base and fragment navigation. After approval, build and upl
 
 The canonical URL, structured data, Open Graph URLs and sitemap assume `https://shrikavin77-max.github.io/Portfolio/`. Adjust them together for a custom domain. Crawlers read robots.txt at the host root, so a project subdirectory cannot set host-wide rules.
 
-## Engineering notes
+## V3 baseline notes
 
 [Design system](PORTFOLIO_V3_DESIGN_SYSTEM.md) · [Architecture](PORTFOLIO_V3_ARCHITECTURE.md) · [Motion](PORTFOLIO_V3_ANIMATION_SYSTEM.md) · [Capability report](PORTFOLIO_V3_CAPABILITY_REPORT.md)
 

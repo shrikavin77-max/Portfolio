@@ -1,16 +1,14 @@
-# Intelligence Atlas · Portfolio V3
+## Intelligence Atlas V3.1
 
-Continue the original portfolio redesign on feature/portfolio-v2. The new landing experience connects four engineering projects through a worker-rendered point explorer. Recruiter and Developer modes share the same profile and project records.
+Builds on V3 at 516cf73. The original portfolio redesign remains part of this draft.
 
-## Review path
+- New WebGL2 vertex and fragment shaders generate up to 115,200 points. A responsive still and the V3 worker preserve access without WebGL.
+- A kinetic editorial hero leads into four scroll-linked project chapters. The sticky visual changes with reading position. Case studies animate from the selected chapter and include previous and next navigation.
+- The lab now distinguishes unsupported query syntax, schema mismatches and valid answers to the wrong question using a local synthetic dataset.
+- GitHub Actions runs a read-only Chromium, Firefox and WebKit matrix. No publishing job is configured.
 
-1. Run npm ci, npm run build and npm run preview.
-2. Choose a formation, open the linked case study and inspect architecture steps. Try the copy-link control and reopen the fragment.
-3. Compare the two alternate modes and both color schemes. Try Ctrl/Cmd + K, local search, the synthetic classifier and the technology graph.
-4. Verify the résumé, current availability, academic and team records against CONTENT_REQUIRED.md before publishing.
+## Review evidence
 
-## Checks
+Local lint, content type checks, seven unit tests, production build, six responsive widths and three browser engines passed. Local mobile Lighthouse scored 100 in all four categories with LCP 1.4 s and CLS 0. These are simulated lab values. Hardware GPU throughput and physical iOS devices were not measured.
 
-Lint, content type checking, six unit tests, production build and Chrome checks at six widths passed. The optimized local mobile audit recorded 99 performance, 100 accessibility, 100 best practices and 100 SEO. See review/VALIDATION.md and PORTFOLIO_V3_CAPABILITY_REPORT.md for screenshots, recording, evidence and coverage limits.
-
-No merge or deployment is included.
+Please review the interaction recordings and verify the outstanding personal records before publication. Keep this PR in draft pending approval.

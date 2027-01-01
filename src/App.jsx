@@ -175,19 +175,19 @@ function Hero({ light, quality, open }) {
       <div className="wrap stage">
         <Manifold light={light} quality={quality} open={open} />
         <div className="intro">
-          <small className="edition">Intelligence Atlas</small>
+          <div className="edition">
+            <span aria-hidden="true">✳</span> {person.name}{' '}
+            <small> / Intelligence Atlas</small>
+          </div>
+          <h1>
+            <span>Engineering</span> <span>intelligence.</span>{' '}
+            <span>
+              Designing <em>trust.</em>
+            </span>
+          </h1>
           <div className="availability">
             <i />
             Open to internships &amp; research
-          </div>
-          <h1>
-            {person.name}
-            <span>.</span>
-          </h1>
-          <div className="role">
-            Engineering intelligence.
-            <br />
-            Designing trust.
           </div>
           <p>
             AI &amp; Data Science student at SKCET. I build tools for prompt
@@ -449,7 +449,7 @@ export default function App() {
         ) : (
           <main>
             <Hero light={theme.light} open={open} quality={effective} />
-            <Projects open={open} />
+            <Projects open={open} quality={effective} light={theme.light} />
             <Suspense fallback={null}>
               <Lab open={open} />
               <Graph open={open} />

@@ -5,7 +5,9 @@ import { mkdirSync } from 'node:fs'
 const server = await preview({
   preview: { host: '127.0.0.1', port: 4190, strictPort: true },
 })
-const browser = await chromium.launch({ channel: 'chrome' })
+const browser = await chromium.launch(
+  process.env.BUNDLED_CHROME ? {} : { channel: 'chrome' },
+)
 const errors = []
 mkdirSync('review', { recursive: true })
 try {
@@ -16,12 +18,12 @@ try {
       reducedMotion: 'reduce',
     })
     page.setDefaultTimeout(4000)
-    page.on('pageerror', (error) => errors.push(error.message))
+    page.on('pageerror', (error) => errors.push(error.stack))
     await page.route('https://api.github.com/**', (route) => route.abort())
     await page.goto('http://127.0.0.1:4190/')
     await page.waitForSelector('canvas')
     await page.evaluate(() => document.fonts.ready)
-    await page.locator('.scope img').evaluate((el) => el.decode())
+    await page.locator('.hero .scope img').evaluate((el) => el.decode())
     const check = async () =>
       assert.ok(
         await page.evaluate(
@@ -63,7 +65,7 @@ try {
     for (const v of ['Recruiter', 'Developer', 'Immersive']) {
       await mode.selectOption(v)
       await page
-        .locator(v === 'Immersive' ? '.scope img' : '.mode')
+        .locator(v === 'Immersive' ? '.hero .scope img' : '.mode')
         .first()
         .waitFor()
       await check()
@@ -75,7 +77,7 @@ try {
         }
     }
     await button('TRUSTDB-AI').click()
-    await page.waitForSelector('canvas[data-ready]')
+    await page.waitForSelector('.hero canvas[data-ready]')
     await page.locator('.caption button').click()
     await page.locator('dialog').waitFor()
     assert.ok(page.url().endsWith('#case-trust'))
@@ -88,9 +90,11 @@ try {
     if (width === 1440) {
       await page.locator('#lab').scrollIntoViewIfNeeded()
       await page.screenshot({ path: 'review/lab.png' })
+      await page.locator('#run').click()
+      await page.locator('.queryLab').screenshot({ path: 'review/query.png' })
       await page.getByRole('slider').fill('1')
       assert.match(
-        await page.locator('output').last().textContent(),
+        await page.locator('output').nth(1).textContent(),
         /Undefined/,
       )
       await page
@@ -106,7 +110,13 @@ try {
     if (width <= 1020) await button('Menu').click()
     await page.locator('nav a[href="#projects"]').click()
     await page.waitForURL('**/#projects')
-    if (width === 1440) await page.screenshot({ path: 'review/projects.png' })
+    if ([390, 1440].includes(width)) {
+      await page.waitForSelector('.story canvas[data-ready]')
+      await page.screenshot({
+        path:
+          width === 1440 ? 'review/projects.png' : 'review/projects-mobile.png',
+      })
+    }
     await button('Filters').click()
     await page.getByLabel('Search projects').fill('sql')
     await button('Data systems').click()
@@ -151,7 +161,7 @@ try {
   }
   const live = await browser.newPage({ reducedMotion: 'no-preference' })
   live.setDefaultTimeout(6000)
-  live.on('pageerror', (e) => errors.push(e.message))
+  live.on('pageerror', (e) => errors.push(e.stack))
   await live.goto('http://127.0.0.1:4190/#case-thermal')
   await live.waitForSelector('dialog')
   await live.keyboard.press('Escape')

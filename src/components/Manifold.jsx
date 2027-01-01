@@ -10,18 +10,68 @@ import {
 import { projects } from '../data/projects'
 
 const icons = [Orbit, Shield, Database, Flower, Eye]
-export default function Manifold({ light, open, quality }) {
+export default function Manifold({ light, open, quality, chapter }) {
   const [index, select] = useState(0)
-  const project = projects[index - 1]
+  const story = chapter !== undefined
+  const project = story ? chapter : projects[index - 1]
+  const target = project ? projects.indexOf(project) + 1 : 0
+  const [visible, show] = useState(false)
+  const gpu = useRef(null)
+  const [engine, setEngine] = useState(null)
+  const [unsupported, fallback] = useState(false)
+  const useGPU = quality !== 'Static' && !unsupported
+  const [activated, activate] = useState(false)
+  const [seen, markSeen] = useState(false)
+  const enabled =
+    useGPU &&
+    seen &&
+    (story || activated || index > 0 || matchMedia('(pointer:fine)').matches)
+  useEffect(() => {
+    if (!enabled) return
+    let cancelled = false,
+      instance
+    const stop = () => fallback(true)
+    const element = gpu.current
+    import('./engine')
+      .then(({ createEngine }) => {
+        if (cancelled) return
+        instance = createEngine(element, stop)
+        setEngine(instance)
+      })
+      .catch(stop)
+    return () => {
+      cancelled = true
+      instance?.dispose()
+    }
+  }, [enabled])
+  useEffect(() => {
+    if (!enabled || !engine) return
+    engine.update(target, light, quality, visible)
+    if (!visible) return
+    function track() {
+      if (!gpu.current) return
+      const rect = gpu.current.getBoundingClientRect()
+      engine.scroll(
+        Math.max(
+          -1,
+          Math.min(1, (innerHeight - rect.top * 2 - rect.height) / innerHeight),
+        ),
+      )
+    }
+    track()
+    window.addEventListener('scroll', track, { passive: true })
+    return () => window.removeEventListener('scroll', track)
+  }, [engine, enabled, light, quality, target, visible])
   const canvas = useRef(null)
   const renderer = useRef(null)
-  const [visible, show] = useState(false)
+
   const [failed, fail] = useState(!window.OffscreenCanvas || !window.Worker)
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) =>
-      show(entry.isIntersecting),
-    )
-    observer.observe(canvas.current)
+    const observer = new IntersectionObserver(([entry]) => {
+      show(entry.isIntersecting)
+      if (entry.isIntersecting) markSeen(true)
+    })
+    observer.observe(canvas.current.parentElement)
     return () => {
       observer.disconnect()
       renderer.current?.terminate()
@@ -29,7 +79,7 @@ export default function Manifold({ light, open, quality }) {
     }
   }, [])
   useEffect(() => {
-    if (failed || (!project && !renderer.current)) return
+    if (enabled || failed || (!project && !renderer.current)) return
     if (!visible) {
       renderer.current?.postMessage({ paused: true })
       return
@@ -54,12 +104,16 @@ export default function Manifold({ light, open, quality }) {
       data.close()
     }
     worker.postMessage({ id: project?.id, light, quality })
-  }, [light, project, quality, visible, failed])
+  }, [light, project, quality, visible, failed, enabled])
   function tilt(e) {
     if (quality === 'Static' || e.pointerType === 'touch') return
     const box = e.currentTarget.getBoundingClientRect()
     const x = (e.clientX - box.left) / box.width - 0.5
     const y = (e.clientY - box.top) / box.height - 0.5
+    if (enabled) {
+      engine?.move(x, y)
+      return
+    }
     canvas.current.parentElement.style.transform =
       'perspective(850px) rotateX(' +
       -28 * y +
@@ -73,10 +127,16 @@ export default function Manifold({ light, open, quality }) {
     <div
       className="art"
       onPointerMove={tilt}
-      onPointerLeave={() => (canvas.current.parentElement.style.transform = '')}
+      onPointerLeave={() => {
+        engine?.move(0, 0)
+        canvas.current.parentElement.style.transform = ''
+      }}
     >
       <div className="scope" aria-hidden="true">
-        <canvas width="1400" height="1400" ref={canvas} />
+        {enabled && (
+          <canvas className="gpu" width="1200" height="1200" ref={gpu} />
+        )}
+        <canvas hidden={enabled} width="1400" height="1400" ref={canvas} />
         <picture>
           <source
             media="(max-width: 740px)"
@@ -91,35 +151,46 @@ export default function Manifold({ light, open, quality }) {
           />
         </picture>
       </div>
-      <div
-        className="dial"
-        role="group"
-        aria-label="Explore project formations"
-      >
-        {[null, ...projects].map((item, i) => {
-          const Icon = icons[i] || Orbit
-          return (
-            <button
-              key={i}
-              aria-label={item?.title || 'Atlas overview'}
-              title={item?.title || 'Atlas overview'}
-              aria-pressed={index === i}
-              onClick={() => select(i)}
-            >
-              <Icon />
-            </button>
-          )
-        })}
-      </div>
-      <div className="caption" aria-live="polite">
-        {project ? (
-          <button onClick={() => open(project)}>
-            {project.title} <ArrowUpRight />
-          </button>
-        ) : (
-          'Select a project to explore'
-        )}
-      </div>
+      {story ? (
+        <div className="counter">
+          0{target} / 0{projects.length}　{project.title}
+        </div>
+      ) : (
+        <>
+          <div
+            className="dial"
+            role="group"
+            aria-label="Explore project formations"
+          >
+            {[null, ...projects].map((item, i) => {
+              const Icon = icons[i] || Orbit
+              return (
+                <button
+                  key={i}
+                  aria-label={item?.title || 'Atlas overview'}
+                  title={item?.title || 'Atlas overview'}
+                  aria-pressed={index === i}
+                  onClick={() => {
+                    activate(true)
+                    select(i)
+                  }}
+                >
+                  <Icon />
+                </button>
+              )
+            })}
+          </div>
+          <div className="caption" aria-live="polite">
+            {project ? (
+              <button onClick={() => open(project)}>
+                {project.title} <ArrowUpRight />
+              </button>
+            ) : (
+              'Select a formation'
+            )}
+          </div>
+        </>
+      )}
     </div>
   )
 }

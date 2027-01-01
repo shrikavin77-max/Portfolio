@@ -1,3 +1,4 @@
+import QueryLab from './QueryLab'
 import { useState } from 'react'
 import { projects } from '../data/projects'
 import { evaluate, mask, samples } from '../data/lab'
@@ -78,6 +79,7 @@ export default function Lab({ open }) {
           </output>
         </article>
       </div>
+      <QueryLab />{' '}
     </section>
   )
 }
