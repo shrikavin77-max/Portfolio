@@ -1,3 +1,5 @@
+import { Services, Hub } from './components/Business'
+import { status } from './data/business'
 import { Seal, Signal, Decode } from './components/Signal'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import {
@@ -42,6 +44,7 @@ const links = [
   'Atlas',
   'Experience',
   'Research',
+  'Services',
   'Contact',
 ]
 const system = matchMedia('(prefers-color-scheme: light)')
@@ -201,7 +204,7 @@ function Hero({ light, quality, open, choose }) {
             </span>
           </h1>
           <div className="identity">
-            <small>●　Coimbatore, IN</small>
+            <small>●　{status}</small>
             <p>
               {person.title}
               <br />
@@ -475,15 +478,12 @@ export default function App() {
               <Graph open={open} />
             </Suspense>
             <Background />
+            <Services open={open} />
             <section id="contact" className="wrap">
               <Manifold finale quality={effective} light={theme.light} />
-              <Decode text="08 / Final transmission" />
+              <Decode text="09 / Final transmission" />
               <Seal />
-              <h2>Let’s talk</h2>
-              <p>
-                For internships, research or project questions, email me
-                directly.
-              </p>
+              <Hub open={open} />
               <a className="textlink" href={'mailto:' + person.email}>
                 {person.email} <ArrowUpRight />
               </a>
@@ -541,7 +541,7 @@ export default function App() {
       {overlay && (
         <Suspense fallback={null}>
           <Overlay
-            key={overlay.id || overlay}
+            key={overlay.id || overlay.title || overlay}
             value={overlay}
             open={open}
             links={menu}

@@ -1,3 +1,4 @@
+import { status } from '../data/business'
 import { projects } from '../data/projects'
 import {
   person,
@@ -23,7 +24,8 @@ export default function Modes({ mode, open }) {
         <p>
           {dev
             ? 'Inspect implementation choices, trace data flows and test the core ideas locally.'
-            : 'AI & Data Science student building privacy tools and database assistants. Open to internships and research.'}
+            : 'AI & Data Science student building privacy tools and database assistants. ' +
+              status}
         </p>
         {dev ? (
           <>

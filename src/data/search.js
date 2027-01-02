@@ -1,3 +1,4 @@
+import { services, enquiry, status, paths } from './business.js'
 import {
   person,
   jobs,
@@ -8,6 +9,27 @@ import {
 import { projects } from './projects.js'
 
 const records = [
+  ...services.map(([name, desc, out, tech]) => [
+    'Services · ' + name,
+    [desc, out, tech].join(' · '),
+    enquiry(0, name),
+  ]),
+  ...paths.map((name, i) => [
+    name +
+      ' · ' +
+      [
+        'Hire freelance availability start a project',
+        'Career opportunities',
+        'Research collaborate',
+        'Contact',
+      ][i],
+    status +
+      ' · Open a ' +
+      name.toLowerCase() +
+      ' enquiry or email ' +
+      person.email,
+    enquiry(i),
+  ]),
   [
     'Education college CGPA',
     [
@@ -76,9 +98,10 @@ export function lookup(query) {
           ].includes(w),
       ) || []
   return records
-    .map(([title, body]) => {
+    .map(([title, body, action]) => {
       const project = projects.find((p) => title === 'Project · ' + p.title)
       const target =
+        action ||
         project ||
         (title.startsWith('Contact')
           ? 'Contact'

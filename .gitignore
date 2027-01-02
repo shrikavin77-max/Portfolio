@@ -24,3 +24,7 @@ dist-ssr
 *.sw?
 
 .qa/
+
+.env
+.env.*
+!.env.example

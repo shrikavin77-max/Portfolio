@@ -1,3 +1,4 @@
+import Enquiry from './Enquiry'
 import { Blueprint } from './Projects'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { ArrowUpRight, ChevronRight, X } from 'lucide-react'
@@ -222,7 +223,7 @@ export default function Overlay({ value, open, links }) {
   useLayoutEffect(() => {
     const dialog = ref.current
     dialog.showModal()
-    dialog.querySelector('input')?.focus()
+    dialog.querySelector('input[type=search]')?.focus()
     return () => dialog.close()
   }, [])
   return (
@@ -245,7 +246,9 @@ export default function Overlay({ value, open, links }) {
             <X />
           </button>
         </div>
-        {value.id ? (
+        {value.path != null ? (
+          <Enquiry value={value} />
+        ) : value.id ? (
           <>
             <div className="studyArt">
               <Blueprint id={value.id} />

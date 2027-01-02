@@ -64,3 +64,9 @@ The canonical URL, structured data, Open Graph URLs and sitemap assume `https://
 [Design system](PORTFOLIO_V3_DESIGN_SYSTEM.md) · [Architecture](PORTFOLIO_V3_ARCHITECTURE.md) · [Motion](PORTFOLIO_V3_ANIMATION_SYSTEM.md) · [Capability report](PORTFOLIO_V3_CAPABILITY_REPORT.md)
 
 See [the audit and milestones](PORTFOLIO_V2_PLAN.md), [desktop](review/1440.png), [mobile](review/390.png) and [project gallery](review/projects.png).
+
+## Services and Connection Hub
+
+[Service catalogue](FREELANCE_SERVICES.md) · [Setup](CONTACT_INTEGRATION_SETUP.md) · [Estimator](PROJECT_ESTIMATOR_CONFIG.md) · [Privacy](CONTACT_PRIVACY_AND_SECURITY.md) · [Future architecture](FREELANCE_PLATFORM_ARCHITECTURE.md) · [Coverage](FREELANCE_FEATURE_MATRIX.md)
+
+Run node tests/business.mjs after installing Playwright Chromium. No live account is required.

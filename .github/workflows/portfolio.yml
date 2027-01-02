@@ -35,6 +35,8 @@ jobs:
         env:
           BUNDLED_CHROME: 'true'
       - if: matrix.browser == 'chromium'
+        run: node tests/business.mjs
+      - if: matrix.browser == 'chromium'
         run: npm run film
       - if: matrix.browser == 'chromium'
         run: npm run release-check
