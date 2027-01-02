@@ -13,7 +13,7 @@ import metrics from '../../review/lighthouse.json'
 export default function Modes({ mode, open }) {
   const dev = mode === 'Developer'
   return (
-    <main id="home" className="mode">
+    <main id="home" className={dev ? 'mode' : 'mode recruiter'}>
       <section className="wrap">
         <small>Intelligence Atlas / {mode}</small>
         <h1>
@@ -43,8 +43,8 @@ export default function Modes({ mode, open }) {
             <details>
               <summary>Portfolio architecture</summary>
               <p>
-                React and Vite serve a static page. A dedicated worker projects
-                point formations and transfers bitmaps. Local search ranks typed
+                React and Vite serve a static page. WebGL2 draws particle
+                formations with a worker fallback. Local search ranks typed
                 portfolio records. Only public repository activity needs an API.
               </p>
               <a
@@ -58,6 +58,9 @@ export default function Modes({ mode, open }) {
         ) : (
           <>
             <div className="actions">
+              <button className="btn" onClick={() => window.print()}>
+                Print profile
+              </button>
               <a className="btn primary" href="./Shri-Kavin-D-K.pdf" download>
                 Download résumé
               </a>
@@ -79,6 +82,7 @@ export default function Modes({ mode, open }) {
                 {jobs.map((j) => (
                   <h3 key={j.company}>
                     {j.role} · {j.company}
+                    {j.period && ' · ' + j.period}
                   </h3>
                 ))}
               </div>
@@ -139,7 +143,8 @@ export default function Modes({ mode, open }) {
         <a className="textlink" href={'mailto:' + person.email}>
           {person.email}
         </a>{' '}
-        · <a href={person.linkedin}>LinkedIn ↗</a>
+        · <a href={person.github}>GitHub</a> ·{' '}
+        <a href={person.linkedin}>LinkedIn ↗</a>
       </section>
     </main>
   )

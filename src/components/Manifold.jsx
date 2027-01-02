@@ -59,51 +59,78 @@ export default function Manifold({ light, open, quality, chapter }) {
       )
     }
     track()
+    window.addEventListener('resize', track)
     window.addEventListener('scroll', track, { passive: true })
-    return () => window.removeEventListener('scroll', track)
+    return () => {
+      window.removeEventListener('resize', track)
+      window.removeEventListener('scroll', track)
+    }
   }, [engine, enabled, light, quality, target, visible])
   const canvas = useRef(null)
   const renderer = useRef(null)
 
   const [failed, fail] = useState(!window.OffscreenCanvas || !window.Worker)
   useEffect(() => {
+    let intersecting = false
+    const sync = () => show(intersecting && !document.hidden)
+    document.addEventListener('visibilitychange', sync)
     const observer = new IntersectionObserver(([entry]) => {
-      show(entry.isIntersecting)
+      intersecting = entry.isIntersecting
+      sync()
       if (entry.isIntersecting) markSeen(true)
     })
     observer.observe(canvas.current.parentElement)
     return () => {
       observer.disconnect()
+      document.removeEventListener('visibilitychange', sync)
       renderer.current?.terminate()
       renderer.current = null
     }
   }, [])
   useEffect(() => {
-    if (enabled || failed || (!project && !renderer.current)) return
+    const reset = () => {
+      renderer.current?.terminate()
+      renderer.current = null
+      if (canvas.current?.dataset.ready) {
+        delete canvas.current.dataset.ready
+        canvas.current.width = 1400
+      }
+    }
+    if (enabled || failed || !project) {
+      reset()
+      return
+    }
     if (!visible) {
       renderer.current?.postMessage({ paused: true })
       return
     }
-    const worker = (renderer.current ??= new Worker(
-      new URL('./cloud.worker.js', import.meta.url),
-      { type: 'module' },
-    ))
-    worker.onerror = () => fail(true)
-    worker.onmessage = ({ data }) => {
-      const c = canvas.current
-      if (c) {
-        const sink = c.getContext('bitmaprenderer')
-        if (sink) sink.transferFromImageBitmap(data)
-        else {
-          const ctx = c.getContext('2d')
-          ctx.clearRect(0, 0, c.width, c.height)
-          ctx.drawImage(data, 0, 0)
-        }
-        c.dataset.ready = 'true'
+    try {
+      const worker = (renderer.current ??= new Worker(
+        new URL('./cloud.worker.js', import.meta.url),
+        { type: 'module' },
+      ))
+      worker.onerror = worker.onmessageerror = () => {
+        reset()
+        fail(true)
       }
-      data.close()
+      worker.onmessage = ({ data }) => {
+        const c = canvas.current
+        if (c && renderer.current === worker) {
+          const sink = c.getContext('bitmaprenderer')
+          if (sink) sink.transferFromImageBitmap(data)
+          else {
+            const ctx = c.getContext('2d')
+            ctx.clearRect(0, 0, c.width, c.height)
+            ctx.drawImage(data, 0, 0)
+          }
+          c.dataset.ready = 'true'
+        }
+        data.close()
+      }
+      worker.postMessage({ id: project?.id, light, quality })
+    } catch {
+      reset()
     }
-    worker.postMessage({ id: project?.id, light, quality })
   }, [light, project, quality, visible, failed, enabled])
   function tilt(e) {
     if (quality === 'Static' || e.pointerType === 'touch') return

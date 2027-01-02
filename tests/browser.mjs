@@ -32,8 +32,7 @@ try {
         'overflow at ' + width,
       )
     await check()
-    if ([390, 1440].includes(width))
-      await page.screenshot({ path: 'review/' + width + '.png' })
+    await page.screenshot({ path: 'review/' + width + '.png' })
     if (width === 1440 && process.env.SOCIAL_PREVIEW) {
       await page.setViewportSize({ width: 1200, height: 630 })
       await page.screenshot({ path: 'public/preview.png' })
@@ -110,7 +109,7 @@ try {
     if (width <= 1020) await button('Menu').click()
     await page.locator('nav a[href="#projects"]').click()
     await page.waitForURL('**/#projects')
-    if ([390, 1440].includes(width)) {
+    if ([390,1440].includes(width)) {
       await page.waitForSelector('.story canvas[data-ready]')
       await page.screenshot({
         path:

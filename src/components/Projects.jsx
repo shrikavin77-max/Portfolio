@@ -96,8 +96,23 @@ export default function Projects({ open, light, quality }) {
         .includes(query.trim().toLowerCase()),
   )
   const rail = useRef(null)
+  const [illustrate, setIllustrate] = useState(false)
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIllustrate(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '200px' },
+    )
+    observer.observe(rail.current)
+    return () => observer.disconnect()
+  }, [])
   const [active, focus] = useState(null)
   useEffect(() => {
+    if (!illustrate) return
     const parent = rail.current
     let frame
     function update() {
@@ -121,7 +136,7 @@ export default function Projects({ open, light, quality }) {
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
     }
-  }, [filter, query])
+  }, [filter, query, illustrate])
   const chapter = results.find((p) => p.id === active) || results[0]
   function clear() {
     setFilter('All')
@@ -224,7 +239,7 @@ export default function Projects({ open, light, quality }) {
                 })
               }}
             >
-              <Blueprint id={p.id} />
+              {illustrate && <Blueprint id={p.id} />}
               <small>
                 0{projects.indexOf(p) + 1}　/　{p.category}
               </small>

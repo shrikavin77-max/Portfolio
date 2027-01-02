@@ -34,3 +34,5 @@ jobs:
         run: npm run browser
         env:
           BUNDLED_CHROME: 'true'
+      - if: matrix.browser == 'chromium'
+        run: npm run release-check

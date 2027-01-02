@@ -1,12 +1,12 @@
 # Intelligence Atlas · Shri Kavin D K
 
-**V3.1** · [Implementation and before/after comparison](PORTFOLIO_V3_1.md) · [WebGL preview](review/webgl.png) · [Mobile recording](review/mobile.mp4)
+**V3.2 Platinum RC** · [Release report](PORTFOLIO_V3_2_RELEASE_REPORT.md) · [Checklist](RELEASE_CHECKLIST.md) · [Placement guide](PLACEMENT_CONTENT_GUIDE.md) · [Security](SECURITY_REVIEW.md) · [Implementation and before/after comparison](PORTFOLIO_V3_1.md) · [WebGL preview](review/webgl.png) · [Mobile recording](review/mobile.mp4)
 
 A React 19 and Vite 8 portfolio for reviewing engineering projects, research questions, education, internships and recognition.
 
 Choose Immersive to explore the point formations, local lab and knowledge graph. Recruiter presents the essentials and résumé. Developer exposes architecture, source references and a Lighthouse snapshot. The mode selector persists between visits. Ctrl/Cmd + K opens navigation and Ask Kavin searches local records.
 
-[Watch the explorer](review/atlas.mp4) · [Compare modes](review/VALIDATION.md) · [Required content](CONTENT_REQUIRED.md)
+[Watch the explorer](review/atlas.mp4) · [Compare modes](review/Recruiter-light.png) · [Required content](CONTENT_REQUIRED.md)
 
 ## Local review
 
@@ -27,6 +27,7 @@ npm run build
 npm run browser
 node node_modules/playwright-core/cli.js install chromium firefox webkit
 npm run cross
+npm run release-check
 npm run preview
 ```
 

@@ -8,6 +8,8 @@ export interface Project {
   contribution: string
   outcome: string
   stack: string[]
+  demo?: string
+  team?: string[]
   repo?: string
   source?: string
   screenshots?: [string, string][]
@@ -23,9 +25,11 @@ export interface Position {
 export interface RecordItem {
   title: string
   detail: string
+  photo?: string
   url?: string
 }
 export interface Profile {
+  portrait?: string
   name: string
   title: string
   focus: string

@@ -11,21 +11,29 @@ export function createEngine(canvas, fail) {
   })
   if (!gl) throw Error('WebGL2 unavailable')
   const program = gl.createProgram()
-  for (const [kind, src] of [
-    [gl.VERTEX_SHADER, vertex],
-    [gl.FRAGMENT_SHADER, fragment],
-  ]) {
-    const shader = gl.createShader(kind)
-    gl.shaderSource(shader, src)
-    gl.compileShader(shader)
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
-      throw Error(gl.getShaderInfoLog(shader))
-    gl.attachShader(program, shader)
-    gl.deleteShader(shader)
+  try {
+    for (const [kind, src] of [
+      [gl.VERTEX_SHADER, vertex],
+      [gl.FRAGMENT_SHADER, fragment],
+    ]) {
+      const shader = gl.createShader(kind)
+      try {
+        gl.shaderSource(shader, src)
+        gl.compileShader(shader)
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS))
+          throw Error(gl.getShaderInfoLog(shader))
+        gl.attachShader(program, shader)
+      } finally {
+        gl.deleteShader(shader)
+      }
+    }
+    gl.linkProgram(program)
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS))
+      throw Error(gl.getProgramInfoLog(program))
+  } catch (error) {
+    gl.deleteProgram(program)
+    throw error
   }
-  gl.linkProgram(program)
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS))
-    throw Error(gl.getProgramInfoLog(program))
   gl.useProgram(program)
   const loc = (name) => gl.getUniformLocation(program, name)
   const state = loc('state'),
@@ -36,7 +44,11 @@ export function createEngine(canvas, fail) {
   gl.enable(gl.BLEND)
   let prev = 0,
     next = 0,
-    start = -2000,
+    requested = 0,
+    progress = 1,
+    fast = 0,
+    balanced = false,
+    disposed = false,
     frame = 0,
     playing = true,
     step = 1,
@@ -51,18 +63,34 @@ export function createEngine(canvas, fail) {
     elapsed = 0,
     day = false
   function wake() {
-    if (playing && !frame) frame = requestAnimationFrame(draw)
+    if (!disposed && playing && !frame) frame = requestAnimationFrame(draw)
   }
   function draw(now) {
     frame = 0
-    const dt = now - last
+    const dt = last ? now - last : 16
+    fast = dt < 23 ? fast + 1 : 0
+    if (fast >= 45 && !balanced) {
+      step = 1
+      slow = 0
+      fast = 0
+    }
     if (dt > 34 && dt < 200 && ++slow >= 5) {
       step = 3
       slow = 0
     }
     last = now
     elapsed += Math.min(40, dt) / 1000
-    const t = Math.min(1, (now - start) / 1050)
+    // Finish the current path quickly, dropping intermediate requests.
+    if (progress === 1 && requested !== next) {
+      prev = next
+      next = requested
+      progress = 0
+    }
+    progress = Math.min(
+      1,
+      progress + Math.min(dt, 40) / (requested === next ? 950 : 180),
+    )
+    const t = progress
     x += (tx - x) * 0.16
     y += (ty - y) * 0.16
     z += (tz - z) * 0.18
@@ -77,6 +105,7 @@ export function createEngine(canvas, fail) {
     canvas.dataset.ready = 'true'
     if (
       t < 1 ||
+      requested !== next ||
       elapsed < 3.2 ||
       Math.abs(x - tx) + Math.abs(y - ty) + Math.abs(z - tz) > 0.002
     )
@@ -85,12 +114,11 @@ export function createEngine(canvas, fail) {
   canvas.addEventListener('webglcontextlost', fail)
   return {
     update(index, light, quality, visible) {
-      if (next !== index) {
-        prev = next
-        next = index
-        start = performance.now()
-      }
-      if (quality === 'Balanced') step = 3
+      if (disposed) return
+      requested = index
+      if (!visible) last = 0
+      balanced = quality === 'Balanced'
+      if (balanced) step = 3
       day = light
       playing = visible
       if (!visible) {
@@ -109,9 +137,11 @@ export function createEngine(canvas, fail) {
       wake()
     },
     dispose() {
+      disposed = true
       playing = false
       cancelAnimationFrame(frame)
       canvas.removeEventListener('webglcontextlost', fail)
+      gl.useProgram(null)
       gl.deleteProgram(program)
     },
   }

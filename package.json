@@ -12,7 +12,8 @@
     "test": "node --test tests/*.test.js",
     "browser": "node tests/browser.mjs",
     "typecheck": "tsc -p tsconfig.json",
-    "cross": "node tests/cross.mjs"
+    "cross": "node tests/cross.mjs",
+    "release-check": "node tests/release.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.2",

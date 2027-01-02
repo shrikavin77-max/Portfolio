@@ -4,7 +4,7 @@
   "throttling": "simulate",
   "url": "http://127.0.0.1:4192/",
   "scores": {
-    "performance": 100,
+    "performance": 96,
     "accessibility": 100,
     "best-practices": 100,
     "seo": 100
@@ -12,8 +12,8 @@
   "metrics": {
     "first-contentful-paint": "0.8 s",
     "largest-contentful-paint": "1.4 s",
-    "total-blocking-time": "70 ms",
+    "total-blocking-time": "210 ms",
     "cumulative-layout-shift": "0",
-    "speed-index": "1.6 s"
+    "speed-index": "1.7 s"
   }
 }

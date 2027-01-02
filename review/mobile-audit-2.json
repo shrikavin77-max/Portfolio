@@ -1,0 +1,19 @@
+{
+  "version": "13.9.1",
+  "formFactor": "mobile",
+  "throttling": "simulate",
+  "url": "http://127.0.0.1:4192/",
+  "scores": {
+    "performance": 92,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "metrics": {
+    "first-contentful-paint": "0.8 s",
+    "largest-contentful-paint": "1.4 s",
+    "total-blocking-time": "340 ms",
+    "cumulative-layout-shift": "0",
+    "speed-index": "1.9 s"
+  }
+}

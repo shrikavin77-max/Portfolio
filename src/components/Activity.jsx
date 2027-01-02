@@ -21,7 +21,19 @@ export default function Activity() {
           { signal: controller.signal },
         )
           .then((res) => (res.ok ? res.json() : Promise.reject()))
-          .then((data) => setRepos(data.filter((r) => !r.fork).slice(0, 3)))
+          .then((data) =>
+            setRepos(
+              data
+                .filter(
+                  (r) =>
+                    !r.fork &&
+                    typeof r.pushed_at === 'string' &&
+                    /^[a-z0-9_.-]+$/i.test(r.name) &&
+                    r.html_url === person.github + '/' + r.name,
+                )
+                .slice(0, 3),
+            ),
+          )
           .catch(() => {
             if (controller.signal.reason !== 'cleanup') setRepos([])
           })

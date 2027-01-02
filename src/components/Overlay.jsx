@@ -50,6 +50,12 @@ export function Study({ project: p }) {
       <p>{p.stack.join(' · ')}</p>
       <h3>My contribution</h3>
       <p>{p.contribution}</p>
+      {p.team && <p>Team · {p.team.join(', ')}</p>}
+      {p.demo && (
+        <a className="textlink" href={p.demo}>
+          View demo ↗
+        </a>
+      )}
       <h3>Outcome &amp; limitations</h3>
       <p>{p.outcome}</p>
       <a

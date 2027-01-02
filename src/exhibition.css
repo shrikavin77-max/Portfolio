@@ -464,3 +464,118 @@ dialog #title {
 .queryLab .btn {
   min-height: 44px;
 }
+
+.intro h1 {
+  text-wrap: balance;
+}
+.intro p {
+  text-wrap: pretty;
+}
+.dial button {
+  min-height: 40px;
+}
+.story .card .question {
+  max-width: 44ch;
+}
+.recruiter .actions {
+  gap: 12px;
+}
+.recruiter .brief {
+  gap: 18px 36px;
+}
+.recruiter .brief h3 {
+  font-size: 18px;
+}
+@media (max-width: 740px) {
+  .stage {
+    padding-top: 30px;
+  }
+  .intro h1 {
+    margin: 18px 0 14px;
+  }
+  .intro p {
+    line-height: 1.55;
+  }
+  .story .card {
+    padding: 38px 4px;
+  }
+  .story .card strong {
+    font-size: clamp(29px, 8vw, 38px);
+  }
+  .recruiter .actions a.textlink {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body:has(.recruiter) {
+    background: white;
+    color: #111;
+    font:
+      10pt/1.35 Arial,
+      sans-serif;
+  }
+  body:has(.recruiter) :is(header, footer, button, .actions, .skip, dialog) {
+    display: none !important;
+  }
+  .recruiter * {
+    background: none !important;
+    color: #111 !important;
+    animation: none !important;
+  }
+  .recruiter section.wrap {
+    width: 100%;
+    padding: 10pt 0;
+    border-color: #aaa;
+  }
+  .recruiter .brief,
+  .recruiter .projectline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8pt 16pt;
+    padding: 7pt 0;
+    border: none;
+    break-inside: avoid;
+  }
+  .recruiter .brief {
+    margin: 0;
+  }
+  .recruiter h1 {
+    font-size: 24pt;
+    margin: 4pt 0;
+  }
+  .recruiter h2 {
+    font-size: 16pt;
+  }
+  .recruiter .brief h3,
+  .recruiter h3 {
+    font-size: 11pt;
+    margin: 3pt 0;
+  }
+  .recruiter p {
+    margin: 3pt 0;
+    line-height: 1.4;
+  }
+  .recruiter #contact a[href^='https'] {
+    display: block;
+    font-size: 0;
+  }
+  .recruiter #contact a[href^='https']:after {
+    content: attr(href);
+    font-size: 10pt;
+  }
+}
+@media print {
+  .recruiter #contact {
+    font-size: 0;
+  }
+  .recruiter #contact .textlink {
+    font-size: 10pt;
+  }
+  .recruiter section#projects {
+    padding-top: 10pt;
+  }
+}

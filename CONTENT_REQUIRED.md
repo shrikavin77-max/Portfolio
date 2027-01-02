@@ -7,3 +7,5 @@
 - Supply approved screenshots for PromptShield AI, Thermo Bloom and HemoVision and a public HemoVision link if available. Only NEURA-X has confirmed interface screenshots in the gallery.
 - Provide evidence for any performance results, employment, publications or clinical claims before adding them. Research notes currently describe questions.
 - No contact backend is configured. Direct email works without credentials.
+
+See [asset paths and schemas](PLACEMENT_CONTENT_GUIDE.md). V3.2 verification found LinkedIn HEAD returned HTTP 405. The printable profile uses the site records. Update the separate PDF whenever those records change.
