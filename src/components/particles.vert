@@ -2,6 +2,7 @@
 precision highp float;
 uniform vec4 state; // previous shape, destination, progress, elapsed seconds
 uniform vec3 camera; // horizontal and vertical pointer, local scroll
+uniform vec3 tint;
 uniform float pixel;
 uniform float stride;
 out vec4 pigment;
@@ -42,7 +43,7 @@ void main(){
  p.xy=turn(scatter*(.8+p.z))*p.xy;
  p.z+=scatter*(hash(i)-.5)*.62;
  float dust=step(.947,hash(i+23.));
- p*=1.+dust*hash(i+39.)*.46;
+ p*=1.+dust*hash(i+39.)*.52+.8*(1.-smoothstep(0.,1.5,state.w));
  p.xz=turn(camera.x*.52+camera.z*.48)*p.xz;
  p.yz=turn(camera.y*.46)*p.yz;
  float depth=clamp(.55+p.z*.6,0.,1.);
@@ -51,7 +52,7 @@ void main(){
  vec3 ink=mix(vec3(.20,.11,.83),vec3(.64,.54,1.),depth);
  ink=mix(ink,vec3(.21,.84,1.),smoothstep(.07,.8,p.x-p.y*.6)*.94);
  ink+=vec3(.46,.38,.24)*beam;
- pigment=vec4(ink,(.12+.38*depth+.36*thread+.28*beam)*(1.-dust*.42));
- gl_Position=vec4(p.xy*(.90+.12*p.z)*(1.+.10*camera.z),0.,1.);
+ pigment=vec4(mix(ink,tint,.85),.43*(.12+.38*depth+.36*thread+.28*beam)*(1.-dust*.42));
+ gl_Position=vec4(p.xy*(.90+.12*p.z)*(1.+.10*camera.z),-.56*p.z,1.);
  gl_PointSize=pixel*(1.+depth+.8*thread+beam)*sqrt(stride);
 }

@@ -1,3 +1,4 @@
+import { Blueprint } from './Projects'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { ArrowUpRight, ChevronRight, X } from 'lucide-react'
 import {
@@ -246,6 +247,9 @@ export default function Overlay({ value, open, links }) {
         </div>
         {value.id ? (
           <>
+            <div className="studyArt">
+              <Blueprint id={value.id} />
+            </div>
             <Study project={value} />
             <div className="chapterJump">
               {[-1, 1].map((dir) => {

@@ -1,3 +1,5 @@
+> Historical V3 architecture. See [V4 renderer](PORTFOLIO_V4_GRAPHICS_ARCHITECTURE.md) and [motion](PORTFOLIO_V4_MOTION_SYSTEM.md) for current behavior.
+
 # Architecture
 
 ## Content to presentation

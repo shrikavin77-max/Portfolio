@@ -29,7 +29,7 @@ try {
         await page.waitForSelector('dialog')
         await page.keyboard.press('Escape')
         await page.waitForSelector('dialog', { state: 'detached' })
-        await page.locator('.card').last().scrollIntoViewIfNeeded()
+        await page.locator('.chapters button').last().click()
         await page.locator('.vision[aria-current=step]').waitFor()
         await page.locator('.card').last().click()
         await page.locator('dialog #title').waitFor()

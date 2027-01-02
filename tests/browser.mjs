@@ -75,7 +75,7 @@ try {
           await page.screenshot({ path: 'review/' + v + '-' + theme + '.png' })
         }
     }
-    await button('TRUSTDB-AI').click()
+    await page.locator('.dial').getByRole('button',{name:'TRUSTDB-AI'}).click()
     await page.waitForSelector('.hero canvas[data-ready]')
     await page.locator('.caption button').click()
     await page.locator('dialog').waitFor()
@@ -151,7 +151,7 @@ try {
     await page.locator('#github').scrollIntoViewIfNeeded()
     await button('Retry').waitFor()
     assert.equal(
-      await page.locator('#contact a').getAttribute('href'),
+      await page.locator('#contact a.textlink').getAttribute('href'),
       'mailto:shri.dk.kavin@gmail.com',
     )
     await check()

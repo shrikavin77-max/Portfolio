@@ -10,3 +10,5 @@ createRoot(document.getElementById('root')).render(
 )
 import './atlas.css'
 import './exhibition.css'
+
+import './film.css'

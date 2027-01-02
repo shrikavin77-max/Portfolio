@@ -9,8 +9,16 @@ import {
 } from 'lucide-react'
 import { projects } from '../data/projects'
 
+import { travel } from './score'
 const icons = [Orbit, Shield, Database, Flower, Eye]
-export default function Manifold({ light, open, quality, chapter }) {
+export default function Manifold({
+  light,
+  open,
+  quality,
+  chapter,
+  finale = false,
+  stops,
+}) {
   const [index, select] = useState(0)
   const story = chapter !== undefined
   const project = story ? chapter : projects[index - 1]
@@ -20,12 +28,24 @@ export default function Manifold({ light, open, quality, chapter }) {
   const [engine, setEngine] = useState(null)
   const [unsupported, fallback] = useState(false)
   const useGPU = quality !== 'Static' && !unsupported
-  const [activated, activate] = useState(false)
+
   const [seen, markSeen] = useState(false)
+  // Coarse pointers start on the transparent shader still, then wake on contact.
+  const [touched, touch] = useState(false)
   const enabled =
     useGPU &&
     seen &&
-    (story || activated || index > 0 || matchMedia('(pointer:fine)').matches)
+    (story ||
+      finale ||
+      touched ||
+      index > 0 ||
+      matchMedia('(pointer:fine)').matches)
+  useEffect(() => {
+    if (enabled || touched || !useGPU) return
+    const wake = () => touch(true)
+    window.addEventListener('pointerdown', wake, { once: true })
+    return () => window.removeEventListener('pointerdown', wake)
+  }, [enabled, touched, useGPU])
   useEffect(() => {
     if (!enabled) return
     let cancelled = false,
@@ -51,6 +71,20 @@ export default function Manifold({ light, open, quality, chapter }) {
     function track() {
       if (!gpu.current) return
       const rect = gpu.current.getBoundingClientRect()
+      const storyNode = gpu.current.closest('.story')
+      if (
+        storyNode &&
+        getComputedStyle(storyNode).getPropertyValue('--pin').trim() === '1' &&
+        stops?.length > 1
+      ) {
+        const f = travel(storyNode) * (stops.length - 1)
+        const a = Math.floor(f)
+        engine.scroll(
+          0.42 * Math.sin(Math.PI * f),
+          stops[a] + (stops[Math.ceil(f)] - stops[a]) * (f - a),
+        )
+        return
+      }
       engine.scroll(
         Math.max(
           -1,
@@ -65,7 +99,7 @@ export default function Manifold({ light, open, quality, chapter }) {
       window.removeEventListener('resize', track)
       window.removeEventListener('scroll', track)
     }
-  }, [engine, enabled, light, quality, target, visible])
+  }, [engine, enabled, light, quality, target, visible, stops])
   const canvas = useRef(null)
   const renderer = useRef(null)
 
@@ -105,35 +139,40 @@ export default function Manifold({ light, open, quality, chapter }) {
       return
     }
     try {
-      const worker = (renderer.current ??= new Worker(
-        new URL('./cloud.worker.js', import.meta.url),
-        { type: 'module' },
-      ))
-      worker.onerror = worker.onmessageerror = () => {
-        reset()
-        fail(true)
-      }
-      worker.onmessage = ({ data }) => {
-        const c = canvas.current
-        if (c && renderer.current === worker) {
-          const sink = c.getContext('bitmaprenderer')
-          if (sink) sink.transferFromImageBitmap(data)
-          else {
-            const ctx = c.getContext('2d')
-            ctx.clearRect(0, 0, c.width, c.height)
-            ctx.drawImage(data, 0, 0)
-          }
-          c.dataset.ready = 'true'
+      if (!renderer.current) {
+        const worker = new Worker(
+          new URL('./cloud.worker.js', import.meta.url),
+          { type: 'module' },
+        )
+        const stopWorker = () => {
+          reset()
+          fail(true)
         }
-        data.close()
+        worker.onerror = stopWorker
+        worker.onmessageerror = stopWorker
+        worker.onmessage = ({ data }) => {
+          const c = canvas.current
+          if (c && renderer.current === worker) {
+            const sink = c.getContext('bitmaprenderer')
+            if (sink) sink.transferFromImageBitmap(data)
+            else {
+              const ctx = c.getContext('2d')
+              ctx.clearRect(0, 0, c.width, c.height)
+              ctx.drawImage(data, 0, 0)
+            }
+            c.dataset.ready = 'true'
+          }
+          data.close()
+        }
+        renderer.current = worker
       }
-      worker.postMessage({ id: project?.id, light, quality })
+      renderer.current.postMessage({ id: project?.id, light, quality })
     } catch {
       reset()
     }
   }, [light, project, quality, visible, failed, enabled])
   function tilt(e) {
-    if (quality === 'Static' || e.pointerType === 'touch') return
+    if (quality === 'Static') return
     const box = e.currentTarget.getBoundingClientRect()
     const x = (e.clientX - box.left) / box.width - 0.5
     const y = (e.clientY - box.top) / box.height - 0.5
@@ -153,6 +192,7 @@ export default function Manifold({ light, open, quality, chapter }) {
   return (
     <div
       className="art"
+      onPointerDown={tilt}
       onPointerMove={tilt}
       onPointerLeave={() => {
         engine?.move(0, 0)
@@ -178,7 +218,7 @@ export default function Manifold({ light, open, quality, chapter }) {
           />
         </picture>
       </div>
-      {story ? (
+      {finale ? null : story ? (
         <div className="counter">
           0{target} / 0{projects.length}　{project.title}
         </div>
@@ -198,7 +238,6 @@ export default function Manifold({ light, open, quality, chapter }) {
                   title={item?.title || 'Atlas overview'}
                   aria-pressed={index === i}
                   onClick={() => {
-                    activate(true)
                     select(i)
                   }}
                 >

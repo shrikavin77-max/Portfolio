@@ -1,7 +1,17 @@
-## Intelligence Atlas V3.2 · Platinum release candidate
+## Intelligence Atlas V4 · Beyond Human Intelligence
 
-Continues V3.1 at 92018c3. Preserves the signature design and adds rendering recovery, responsive refinements, a printable recruiter profile, stricter activity links, updated Vite and a release validation job. Includes an asset guide, security review, rollback plan and proposed tag v3.2.0-rc.1.
+Continues the frozen afdc13c baseline on feature/portfolio-v2. Keep this PR in draft for owner acceptance.
 
-Local lint, type checks, seven unit tests, production build, six Chrome viewport checks and Chromium, Firefox and WebKit flows passed. The /Portfolio/ preview exercised history, rapid selection, fallback graphics, worker failure, simulated context loss and HTTP 429. Mobile Lighthouse performance was 96, 97 and 90 after optimization. Accessibility, best practices and SEO scored 100. Physical devices, owner evidence, LinkedIn and live hosting remain pending.
+- Rebuilt Immersive around an original SK mark, kinetic type, ivory spreads, four project worlds and an interactive closing composition.
+- Added a WebGL2 mesh, view-dependent chrome, depth-tested particles, a refraction pass, an adaptive quality selector and opt-in ambience. Native scrolling drives a reversible project rail. Mobile uses a vertical alternative.
+- Preserved Recruiter, Developer, local Ask Kavin, the experiments, graph, project links, résumé and fallback paths. Added classifier glyphs and browser coverage.
 
-Keep this draft open for review. No merge, deployment or tag publication.
+### Evidence
+
+See PORTFOLIO_V4_CREATIVE_REPORT.md, PORTFOLIO_V4_36_FEATURE_MATRIX.md and PORTFOLIO_V4_VALIDATION.md. The review directory contains baseline comparisons, full captures and two continuous recordings.
+
+### Local validation
+
+Lint, configured type checks, nine unit tests, production build, six Chrome widths, Chromium/Firefox/WebKit flows, graphics controls and /Portfolio/ failure tests passed. npm audit returned zero vulnerabilities.
+
+The last simulated mobile Lighthouse run scored 83 performance and 100 for accessibility, best practices and SEO. LCP 1.6 s, CLS 0.004 and TBT 660 ms. Blocking time remains elevated. Graphics timing used software rendering. Physical phones, assistive technology and final owner content still need verification. No merge, deployment or tag.

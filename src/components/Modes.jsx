@@ -43,9 +43,12 @@ export default function Modes({ mode, open }) {
             <details>
               <summary>Portfolio architecture</summary>
               <p>
-                React and Vite serve a static page. WebGL2 draws particle
-                formations with a worker fallback. Local search ranks typed
-                portfolio records. Only public repository activity needs an API.
+                React and Vite serve a static page. WebGL2 samples a folded
+                surface and estimates normals from adjacent points. Grazing
+                reflections and simulated studio lights color the metal. A
+                second pass draws particles with a worker fallback. Local search
+                ranks typed portfolio records. Only public repository activity
+                needs an API.
               </p>
               <a
                 className="textlink"

@@ -1,3 +1,4 @@
+import { Seal, Signal, Decode } from './components/Signal'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import {
   ArrowDown,
@@ -8,8 +9,6 @@ import {
   Moon,
   Menu,
   X,
-  MapPin,
-  Mail,
   Sparkles,
   Command,
 } from 'lucide-react'
@@ -22,7 +21,7 @@ import {
   publications,
 } from './data/portfolioData'
 import { projects } from './data/projects'
-import { GithubIcon, LinkedinIcon } from './components/Social'
+
 import { handleMagneticMove, handleMagneticLeave } from './utils/magnetic'
 import Projects from './components/Projects'
 import Activity from './components/Activity'
@@ -37,10 +36,10 @@ const Overlay = lazy(() => import('./components/Overlay'))
 const year = new Date().getFullYear()
 const links = [
   'Home',
+  'About',
   'Projects',
   'Lab',
   'Atlas',
-  'About',
   'Experience',
   'Research',
   'Contact',
@@ -111,7 +110,7 @@ function Header({ light, change, open, view, switchView, links }) {
     >
       <div className="wrap bar">
         <a className="logo" href="#home" onClick={() => setMenu(false)}>
-          <img width="43" height="30" src="./favicon.svg" alt="" />
+          <Seal />
           Shri Kavin
         </a>
         <button
@@ -169,30 +168,46 @@ function Header({ light, change, open, view, switchView, links }) {
   )
 }
 
-function Hero({ light, quality, open }) {
+function Hero({ light, quality, open, choose }) {
+  const [first, last, ...initials] = person.name.split(' ')
   return (
     <section id="home" className="hero">
-      <div className="wrap stage">
-        <Manifold light={light} quality={quality} open={open} />
-        <div className="intro">
-          <div className="edition">
-            <span aria-hidden="true">✳</span> {person.name}{' '}
-            <small> / Intelligence Atlas</small>
+      <div className="stage wrap">
+        <div className="mast">
+          <small>Intelligence Atlas　/　04</small>
+          <span>Beyond human intelligence</span>
+          <div>
+            <Signal />
+            <button
+              disabled={motion.matches}
+              onClick={() => choose(quality === 'Static' ? 'Auto' : 'Static')}
+            >
+              {motion.matches
+                ? 'Reduced motion'
+                : quality === 'Static'
+                  ? 'Enable motion'
+                  : 'Stop motion'}
+            </button>
           </div>
-          <h1>
-            <span>Engineering</span> <span>intelligence.</span>{' '}
+        </div>
+        <div className="orbital" aria-hidden="true" />
+        <Manifold {...{ light, quality, open }} />
+        <div className="intro">
+          <h1 aria-label={person.name}>
+            <span>{first}</span>{' '}
             <span>
-              Designing <em>trust.</em>
+              {last}
+              <sup>{initials.join('')}</sup>
             </span>
           </h1>
-          <div className="availability">
-            <i />
-            Open to internships &amp; research
+          <div className="identity">
+            <small>●　Coimbatore, IN</small>
+            <p>
+              {person.title}
+              <br />
+              SKCET　/　{person.batch}
+            </p>
           </div>
-          <p>
-            AI &amp; Data Science student at SKCET. I build tools for prompt
-            privacy and trustworthy database answers.
-          </p>
           <div className="actions">
             <a className="btn primary" href="#projects" {...magnetic}>
               View projects <ArrowDown />
@@ -206,64 +221,60 @@ function Hero({ light, quality, open }) {
               <Download /> Résumé
             </a>
           </div>
-          <div className="social">
-            <a href={person.github} aria-label="GitHub">
-              <GithubIcon />
-            </a>
-            <a href={person.linkedin} aria-label="LinkedIn">
-              <LinkedinIcon />
-            </a>
-            <a href={'mailto:' + person.email} aria-label="Email Kavin">
-              <Mail />
-            </a>
-            <span>
-              <MapPin /> Coimbatore, India
-            </span>
-          </div>
         </div>
       </div>
     </section>
   )
 }
-
+function About() {
+  return (
+    <section className="wrap split" id="about">
+      <div>
+        <Decode text="02 / The human behind intelligence" />
+        <h2>
+          Can I <em>trust</em> the answer?
+        </h2>
+        <p>
+          I’m studying artificial intelligence and data science at SKCET in
+          Coimbatore. I’m interested in how people can check the answers they
+          get from AI systems.
+        </p>
+        <p>
+          My projects explore questions like what leaves a device when a prompt
+          is sent, and whether a SQL query actually answers the question someone
+          asked.
+        </p>
+      </div>
+      <div>
+        <h3>Technical skills</h3>
+        <p>
+          {person.degree} · {person.batch}
+        </p>
+        {skills.map((group, i) => (
+          <details key={i}>
+            <summary>
+              {
+                [
+                  'Programming',
+                  'AI & data science',
+                  'Web engineering',
+                  'Tools & platforms',
+                ][i]
+              }
+            </summary>
+            <p>{group.join(' · ')}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  )
+}
 function Background() {
   return (
     <>
-      <section className="wrap split" id="about">
-        <div>
-          <h2>About me</h2>
-          <p>
-            I’m studying artificial intelligence and data science at SKCET in
-            Coimbatore. I’m interested in how people can check the answers they
-            get from AI systems.
-          </p>
-          <p>
-            My projects explore questions like what leaves a device when a
-            prompt is sent, and whether a SQL query actually answers the
-            question someone asked.
-          </p>
-        </div>
-        <div>
-          <h3>Technical skills</h3>
-          {skills.map((group, i) => (
-            <details key={i}>
-              <summary>
-                {
-                  [
-                    'Programming',
-                    'AI & data science',
-                    'Web engineering',
-                    'Tools & platforms',
-                  ][i]
-                }
-              </summary>
-              <p>{group.join(' · ')}</p>
-            </details>
-          ))}
-        </div>
-      </section>
       <section className="wrap split" id="experience">
         <div>
+          <Decode text="07 / Field record" />
           <h2>Experience &amp; education</h2>
           <div className="timeline">
             {jobs.map((job) => (
@@ -359,7 +370,7 @@ export default function App() {
     read('view', ['Immersive', 'Developer', 'Recruiter']),
   )
   const [quality, setQuality] = useState(() =>
-    read('graphics', ['Auto', 'High', 'Balanced', 'Static']),
+    read('graphics', ['Auto', 'Ultra', 'High', 'Balanced', 'Low', 'Static']),
   )
   const [reduce, setReduce] = useState(motion.matches)
   const effective = reduce
@@ -447,8 +458,17 @@ export default function App() {
         {view !== 'Immersive' ? (
           <Modes mode={view} open={open} />
         ) : (
-          <main>
-            <Hero light={theme.light} open={open} quality={effective} />
+          <main className="film">
+            <Hero
+              choose={(v) => {
+                setQuality(v)
+                save('graphics', v)
+              }}
+              light={theme.light}
+              open={open}
+              quality={effective}
+            />
+            <About />
             <Projects open={open} quality={effective} light={theme.light} />
             <Suspense fallback={null}>
               <Lab open={open} />
@@ -456,6 +476,9 @@ export default function App() {
             </Suspense>
             <Background />
             <section id="contact" className="wrap">
+              <Manifold finale quality={effective} light={theme.light} />
+              <Decode text="08 / Final transmission" />
+              <Seal />
               <h2>Let’s talk</h2>
               <p>
                 For internships, research or project questions, email me
@@ -464,6 +487,16 @@ export default function App() {
               <a className="textlink" href={'mailto:' + person.email}>
                 {person.email} <ArrowUpRight />
               </a>
+              <div className="actions">
+                <a href={person.github}>GitHub ↗</a>
+                <a href={person.linkedin}>LinkedIn ↗</a>
+                <a href="./Shri-Kavin-D-K.pdf" download>
+                  Résumé ↓
+                </a>
+                <button onClick={() => switchView('Recruiter')}>
+                  Recruiter mode ↗
+                </button>
+              </div>
             </section>
           </main>
         )}
@@ -482,7 +515,7 @@ export default function App() {
               save('graphics', e.target.value)
             }}
           >
-            {['Auto', 'High', 'Balanced', 'Static'].map((v) => (
+            {['Auto', 'Ultra', 'High', 'Balanced', 'Low', 'Static'].map((v) => (
               <option key={v}>{v}</option>
             ))}
           </select>

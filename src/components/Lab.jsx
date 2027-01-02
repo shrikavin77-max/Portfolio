@@ -13,7 +13,21 @@ export default function Lab({ open }) {
   const percent = (n, d) => (d ? Math.round((100 * n) / d) + '%' : 'Undefined')
   return (
     <section className="wrap" id="lab">
-      <small>Interactive experiments</small>
+      <small>05 / Interactive experiments</small>
+      <pre className="ascii" aria-hidden="true">
+        {Array.from({ length: 10 }, (_, y) =>
+          samples
+            .map(([score]) =>
+              (score * 10 >= 10 - y
+                ? score >= threshold
+                  ? '▓'
+                  : '░'
+                : '·'
+              ).repeat(4),
+            )
+            .join(' '),
+        ).join('\n')}
+      </pre>
       <h2>
         Intelligence lab<span>.</span>
       </h2>
@@ -39,7 +53,9 @@ export default function Lab({ open }) {
           <small>
             {result.email} email · {result.phone} phone
           </small>
-          <output>{result.output || 'Enter a sample above.'}</output>
+          <output key={result.output}>
+            {result.output || 'Enter a sample above.'}
+          </output>
         </article>
         <article>
           <small>Synthetic classifier · 8 samples</small>
@@ -72,7 +88,7 @@ export default function Lab({ open }) {
               onChange={(e) => adjust(+e.target.value)}
             />
           </label>
-          <output>
+          <output key={threshold}>
             Precision {percent(TP, TP + FP)} · Recall {percent(TP, TP + FN)}
             <br />
             {TN} true negatives · {FP} false positives · {FN} false negatives
@@ -102,7 +118,7 @@ export function Graph({ open }) {
   return (
     <section className="wrap split" id="atlas">
       <div>
-        <small>Knowledge atlas</small>
+        <small>06 / Knowledge atlas</small>
         <h2>Explore connections</h2>
         <div className="steps">
           {stack.map((name) => (
@@ -117,7 +133,7 @@ export function Graph({ open }) {
         </div>
       </div>
       <div>
-        <div className="network">
+        <div className="network" key={selected}>
           <strong>{selected}</strong>
           <svg
             aria-hidden="true"

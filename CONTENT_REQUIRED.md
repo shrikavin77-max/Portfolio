@@ -9,3 +9,9 @@
 - No contact backend is configured. Direct email works without credentials.
 
 See [asset paths and schemas](PLACEMENT_CONTENT_GUIDE.md). V3.2 verification found LinkedIn HEAD returned HTTP 405. The printable profile uses the site records. Update the separate PDF whenever those records change.
+
+## V4 publication review
+
+The opening uses a custom mark and an abstract sculpture. No verified headshot has been supplied. Keep the art until a genuine image is approved. Project graphics remain conceptual even when a case links to real screenshots. The existing TRUSTDB-AI case has the NEURA-X gallery. Confirm the owner’s rights and current URLs before replacing or adding images.
+
+Update the name, email, links and education in src/data/portfolioData.js. Review the opening line split, location abbreviation, About prose and date labels in src/App.jsx alongside those changes. Update cases and screenshot tuples in src/data/projects.js. Replace public/Shri-Kavin-D-K.pdf at the same path and check the download and print view. The standalone PDF, metadata in index.html and social preview require separate updates. See the placement guide before adding certificate files.
