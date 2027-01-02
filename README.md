@@ -1,69 +1,72 @@
-# SHRI KAVIN D K // AI & Data Science Portfolio
-### 3D Scrollytelling Developer Portfolio & Research HUD (Awwwards SOTD Standard)
+# Intelligence Atlas · Shri Kavin D K
 
-Designed and engineered for **Shri Kavin D K** — AI & Data Science Engineer / Trustworthy & Safety AI Researcher (Sri Krishna College of Engineering and Technology, CGPA: 8.40, Coimbatore, Tamil Nadu).
+**V4 · Beyond Human Intelligence** · [Creative report](PORTFOLIO_V4_CREATIVE_REPORT.md) · [36 features](PORTFOLIO_V4_36_FEATURE_MATRIX.md) · [Graphics](PORTFOLIO_V4_GRAPHICS_ARCHITECTURE.md) · [Performance](PORTFOLIO_V4_PERFORMANCE_REPORT.md) · [Tests](PORTFOLIO_V4_VALIDATION.md)
 
----
+**Archived V3.2 Platinum RC** · [Release report](PORTFOLIO_V3_2_RELEASE_REPORT.md) · [Checklist](RELEASE_CHECKLIST.md) · [Placement guide](PLACEMENT_CONTENT_GUIDE.md) · [Security](SECURITY_REVIEW.md) · [Implementation and before/after comparison](PORTFOLIO_V3_1.md) · [WebGL preview](review/webgl.png) · [Mobile recording](review/mobile.mp4)
 
-## 🌟 Key Features & Architectural Highlights
+A React 19 and Vite 8 portfolio for reviewing engineering projects, research questions, education, internships and recognition.
 
-### 1. 3D WebGL Canvas Architecture (Three.js)
-- **Scrollytelling Waypoints**:
-  - **Zone 0 (Origin / Hero)**: Camera `[0, 1.5, 7]` looking at `[0, 0, 0]` — Wireframe icosahedron central reactor with glowing inner core and multi-axis orbital rings.
-  - **Zone 1 (Featured Work / Lab)**: Camera `[-4.5, 2.5, 4.5]` looking at `[-1.5, 0.5, 0]` — Angled isometric flight path onto 4 floating holographic project prisms.
-  - **Zone 2 (Skills & Arsenal)**: Camera `[4.0, -1.2, 5.0]` looking at `[1.0, -0.5, 0]` — Lateral sweep into a glowing 3D constellation lattice neural network.
-  - **Zone 3 (Command Uplink)**: Camera `[0, -4.5, 6.0]` looking at `[0, -4.5, 0]` — Top-down tilted view overlooking a cyber matrix floor grid and uplink beacon.
-- **Micro-Interactions & Performance**:
-  - Hermite smoothstep camera interpolation mapped 1:1 to window scroll progress.
-  - Damped mouse parallax inertia for realistic spatial depth.
-  - Capped pixel ratio at 1.5 to guarantee solid 60 FPS across all displays.
-  - 1,800+ volumetric drifting star & dust particles with additive blending.
-  - Interactive raycasting on 3D project shards that expand, rotate faster, and open telemetry modals on click.
+Choose Immersive to explore the liquid sculptures and project worlds, local lab and knowledge graph. Recruiter presents the essentials and résumé. Developer exposes architecture, source references and a Lighthouse snapshot. The mode selector persists between visits. Ctrl/Cmd + K opens navigation and Ask Kavin searches local records.
 
-### 2. Audio Engine (Web Audio API)
-- Zero-external-asset sci-fi sound effects:
-  - High-frequency laser clicks
-  - Micro-acoustic hover blips
-  - Sci-fi waypoint camera warp glides
-  - Affirmative telemetry transmission chimes
-  - Terminal mechanical keystrokes
-- Audio toggle switch with live animated equalizer wave bars.
+[Watch the explorer](review/atlas.mp4) · [Compare modes](review/Recruiter-light.png) · [Required content](CONTENT_REQUIRED.md)
 
-### 3. Cyber Command HUD & Sections
-- **Top HUD Bar**: Live local time in IST, status beacon (`SYSTEM: OPERATIONAL / OPEN TO RESEARCH & INTERNSHIPS`), Coimbatore coordinates (`11.0168° N, 76.9558° E`), audio toggle, and scroll progress ticker.
-- **Hero Section**: Editorial typography, academic credentials (SKCET CGPA: 8.40), mission statement, stat badges, and programmatic glide buttons.
-- **Featured Research**:
-  - `PromptShield AI` (LLM Security / Privacy Assistant)
-  - `TRUSTDB-AI` (Trustworthy Database Question Answering Agent)
-  - `Thermo Bloom` (Data-Center Waste-Heat Digital Twin)
-  - `HemoVision` (Non-Invasive Computer Vision Screening)
-- **Technical Arsenal**: Categorized competency matrix with animated depth meters (AI & Research, Core Languages, Data & Analytics, Frameworks & Tools, Credentials & Certifications).
-- **Command Uplink**: Interactive cyber terminal with command execution (`help`, `projects`, `skills`, `creds`, `whoami`, `uplink`, `clear`), direct dispatch form with confetti explosion, copyable email toast, and verified links.
+## Local review
 
----
+Use Node 22.12+ and npm. Development and production preview both work without environment variables.
 
-## 🛠️ Stack & Dependencies
-- **Framework**: React 19 + Vite 8
-- **Styling**: Tailwind CSS + Custom Spatial Glassmorphism & Cyber Scanlines
-- **3D Graphics**: Three.js (WebGL Scene, Cameras, Shaders, Raycaster, Buffers)
-- **Audio**: Web Audio API Procedural Synthesizer
-- **Icons**: Lucide React + Custom SVG Vectors
-- **FX**: Canvas Confetti
-
----
-
-## 🚀 Running Locally
-
-```bash
-# Install dependencies
-npm install
-
-# Start development server
+```sh
+npm ci
 npm run dev
+```
 
-# Build for production
+For a production check, stop the development server and run the following commands.
+
+```sh
+npm run lint
+npm run typecheck
+npm test
 npm run build
-
-# Preview production build
+npm run browser
+node node_modules/playwright-core/cli.js install chromium firefox webkit
+npm run cross
+npm run film
+npm run release-check
 npm run preview
 ```
+
+The browser suite uses installed Google Chrome through Playwright Core, reserves localhost port 4190 and writes PNGs in `review/`. It tests 360, 390, 768, 1024, 1440 and 1920 CSS pixels. The suite blocks the GitHub API to exercise offline behavior. Set SOCIAL_PREVIEW=1 to regenerate the Open Graph preview before rebuilding. To measure mobile Lighthouse, run the default mobile navigation audit against the local production preview in Chrome.
+
+## V4 review
+
+[Before](review/before-webgl.png) · [After](review/1440-opening.jpg) · [Desktop walkthrough](review/atlas.mp4) · [Mobile walkthrough](review/mobile.mp4)
+
+Use the opening motion switch or select Auto, Ultra, High, Balanced, Low or Static in the footer. System reduced motion takes priority. Ambient sound starts off. On touch screens tap the opening to wake the material. Scroll normally or select a project by name. The desktop rail also follows keyboard focus.
+
+## Architecture
+
+- V4 overrides in src/film.css coordinate the opening, paper spreads, project stage and finale. See [motion](PORTFOLIO_V4_MOTION_SYSTEM.md) and [capabilities](PORTFOLIO_V4_CAPABILITY_REPORT.md).
+
+- `src/App.jsx` holds the semantic page, media preference handling and section navigation. The footer restores system mode. Inter is self-hosted. Color, spacing and reduced-motion rules live in `src/index.css`.
+- `src/data/` contains personal records, case studies and the keyword index. Ask Kavin searches local records only. No conversation leaves the page. Any future model credentials must stay on a backend.
+- `src/components/Projects.jsx` filters the work and renders inline diagrams. The native dialog in `Overlay.jsx` handles case studies, architecture steps, quick summaries, local search and Ctrl/Cmd + K navigation. Modes.jsx hosts the full recruiter and developer presentations.
+- `Manifold.jsx` uses responsive stills, a lazy WebGL2 renderer and a canvas worker fallback. Scroll position selects the current chapter. The HTML works without GPU acceleration or WebGL.
+- `Activity.jsx` loads recent public non-fork repositories from GitHub near the viewport. Rate limits and network errors leave the profile link and retry available.
+- Contact and certificate requests use the visitor’s email client. The site has no delivery backend. The PDF is a static snapshot assembled from portfolio information. Review and replace it alongside future content changes.
+
+## GitHub Pages
+
+Vite uses a relative base and fragment navigation. After approval, build and upload the contents of `dist/` as a Pages artifact using the repository’s configured publishing workflow, or publish those contents to the root of a dedicated Pages branch and select that branch in Settings → Pages. Do not publish the source tree. No deployment runs from this project’s npm scripts.
+
+The canonical URL, structured data, Open Graph URLs and sitemap assume `https://shrikavin77-max.github.io/Portfolio/`. Adjust them together for a custom domain. Crawlers read robots.txt at the host root, so a project subdirectory cannot set host-wide rules.
+
+## V3 baseline notes
+
+[Design system](PORTFOLIO_V3_DESIGN_SYSTEM.md) · [Architecture](PORTFOLIO_V3_ARCHITECTURE.md) · [Motion](PORTFOLIO_V3_ANIMATION_SYSTEM.md) · [Capability report](PORTFOLIO_V3_CAPABILITY_REPORT.md)
+
+See [the audit and milestones](PORTFOLIO_V2_PLAN.md), [desktop](review/1440.png), [mobile](review/390.png) and [project gallery](review/projects.png).
+
+## Services and Connection Hub
+
+[Service catalogue](FREELANCE_SERVICES.md) · [Setup](CONTACT_INTEGRATION_SETUP.md) · [Estimator](PROJECT_ESTIMATOR_CONFIG.md) · [Privacy](CONTACT_PRIVACY_AND_SECURITY.md) · [Future architecture](FREELANCE_PLATFORM_ARCHITECTURE.md) · [Coverage](FREELANCE_FEATURE_MATRIX.md)
+
+Run node tests/business.mjs after installing Playwright Chromium. No live account is required.

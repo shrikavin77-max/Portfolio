@@ -1,0 +1,42 @@
+name: Portfolio checks
+on:
+  pull_request:
+  push:
+    branches: [main, feature/portfolio-v2]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: node node_modules/playwright-core/cli.js install --with-deps ${{ matrix.browser }}
+      - run: npm run cross
+        env:
+          ENGINE: ${{ matrix.browser }}
+      - if: matrix.browser == 'chromium'
+        run: npm run browser
+        env:
+          BUNDLED_CHROME: 'true'
+      - if: matrix.browser == 'chromium'
+        run: node tests/business.mjs
+      - if: matrix.browser == 'chromium'
+        run: npm run film
+      - if: matrix.browser == 'chromium'
+        run: npm run release-check

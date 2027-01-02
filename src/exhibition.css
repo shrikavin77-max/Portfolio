@@ -1,0 +1,581 @@
+.hero {
+  background: radial-gradient(ellipse at 74% 47%, var(--halo), transparent 51%);
+  position: relative;
+}
+.hero:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(var(--muted) 0.6px, transparent 0.9px) 0 0/29px
+    29px;
+  opacity: 0.24;
+  mask-image: linear-gradient(90deg, transparent 35%, #000 85%);
+}
+.stage {
+  min-height: clamp(680px, 54vw, 850px);
+  padding: 72px 0 106px;
+}
+.edition {
+  display: flex;
+  gap: 12px;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  font-weight: 580;
+}
+.edition small {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+.edition:before {
+  display: none;
+}
+.edition > span {
+  color: var(--accent);
+  font-size: 24px;
+  line-height: 1;
+}
+.intro h1 {
+  font-size: clamp(58px, 6.6vw, 104px);
+  line-height: 1;
+  letter-spacing: -0.076em;
+  font-weight: 570;
+  margin: 29px 0 25px -0.05em;
+  animation: none;
+}
+.intro h1 span {
+  display: block;
+  color: var(--ink);
+  animation: curtain 0.76s cubic-bezier(0.2, 0.76, 0.23, 1) both;
+}
+.intro h1 span:nth-child(2) {
+  animation-delay: 0.09s;
+}
+.intro h1 span:nth-child(3) {
+  animation-delay: 0.17s;
+}
+.intro em {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.07em;
+  color: var(--accent);
+}
+@keyframes curtain {
+  from {
+    clip-path: inset(0 0 98% 0);
+    transform: translateY(0.24em);
+  }
+  to {
+    clip-path: inset(-12%);
+    transform: none;
+  }
+}
+.intro p {
+  font-size: clamp(16px, 1.23vw, 19px);
+  margin: 0 0 26px;
+}
+.social {
+  margin-top: 19px;
+}
+.availability {
+  bottom: -29px;
+}
+.art {
+  width: 54%;
+  right: -5%;
+  aspect-ratio: auto;
+}
+.scope {
+  animation: none;
+}
+.scope:before {
+  inset: 6%;
+  border: 1px solid color-mix(in srgb, var(--accent) 15%, transparent);
+}
+.scope:after {
+  opacity: 0.38;
+}
+.scope canvas[hidden] {
+  display: none;
+}
+.scope canvas[data-ready] ~ picture {
+  display: none;
+}
+.scope img {
+  mix-blend-mode: normal;
+}
+.dial {
+  margin: -4% auto 0;
+  gap: 4px;
+  width: max-content;
+  background: var(--panel);
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 36px;
+}
+.dial button {
+  border: none;
+  background: none;
+  height: 36px;
+  width: 40px;
+  border-radius: 25px;
+}
+.dial button[aria-pressed='true'] {
+  box-shadow: none;
+}
+.caption {
+  font-size: 12px;
+  margin-top: 8px;
+}
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  align-items: start;
+}
+.story aside {
+  position: sticky;
+  top: max(94px, calc(50vh - min(20vw, 290px)));
+}
+.story .art {
+  position: relative;
+  inset: auto;
+  translate: none;
+  margin: auto;
+  width: min(100%, 68vh);
+}
+.counter {
+  text-align: center;
+  font:
+    13px Consolas,
+    monospace;
+  color: var(--accent);
+  margin-top: 12px;
+}
+.story .cards {
+  display: block;
+}
+.story .card {
+  width: 100%;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  min-height: 52vh;
+  justify-content: center;
+  padding: 54px 0;
+  color: var(--ink);
+  transition:
+    opacity 0.5s,
+    transform 0.5s;
+}
+.story .card:before {
+  display: none;
+}
+.story .card small,
+.story .card b {
+  color: var(--accent);
+}
+.story .card b {
+  margin-top: 0;
+}
+.story .card strong {
+  font-size: clamp(30px, 3.5vw, 62px);
+  line-height: 1.15;
+  margin: 22px 0 14px;
+}
+.story .card span {
+  max-width: 85%;
+  color: var(--ink);
+  font-size: 18px;
+}
+.story .card .question,
+.story .card .toolsUsed {
+  color: var(--muted);
+  font-size: 15px;
+  margin-top: 18px;
+}
+.story .card .toolsUsed {
+  font:
+    13px Consolas,
+    monospace;
+}
+.story .blueprint {
+  width: 20%;
+  height: 110px;
+  top: 0;
+  right: 0;
+  opacity: 0.66;
+}
+.story .card:hover,
+.story .card:focus-visible {
+  transform: translateX(6px);
+}
+#projects .row {
+  padding-right: 90px;
+}
+.ask {
+  right: 14px;
+  bottom: 14px;
+}
+@media (min-width: 741px) and (max-width: 1150px) {
+  .stage {
+    min-height: 610px;
+  }
+  .intro h1 {
+    font-size: 6.95vw;
+  }
+  .art {
+    width: 50%;
+    right: -2%;
+  }
+  .intro p {
+    max-width: 42vw;
+  }
+  .story .blueprint {
+    height: 76px;
+  }
+}
+@media (max-width: 740px) {
+  .stage {
+    padding: 38px 0 30px;
+  }
+  .edition {
+    font-size: 14px;
+    gap: 8px;
+  }
+  .edition small {
+    font-size: 10px;
+  }
+  .intro h1 {
+    font-size: min(12.05vw, 75px);
+    margin: 22px 0 18px;
+  }
+  .intro p {
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+  .social {
+    margin-top: 13px;
+  }
+  .availability {
+    position: static;
+    margin: 0 0 17px;
+    font-size: 12px;
+  }
+  .art {
+    width: min(108%, 460px);
+    right: auto;
+    margin: -10px 0 0;
+  }
+  .caption {
+    padding-bottom: 14px;
+  }
+  .story {
+    display: block;
+  }
+  .story aside {
+    top: 64px;
+    z-index: 1;
+    background: linear-gradient(var(--bg) 95%, transparent);
+    padding-bottom: 18px;
+  }
+  .story .art {
+    width: min(62vw, 30vh);
+    margin: auto;
+  }
+  .story .counter {
+    font-size: 11px;
+    margin: 0;
+    white-space: nowrap;
+  }
+  .story .card {
+    min-height: 55vh;
+    padding: 34px 0;
+    scroll-margin-top: 36vh;
+  }
+  .story .card span {
+    max-width: 100%;
+    font-size: 16px;
+  }
+  .story .blueprint {
+    height: 75px;
+  }
+  #projects .row {
+    padding: 0;
+  }
+  .ask {
+    font-size: 0;
+    gap: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+}
+@media (max-height: 530px) {
+  .story aside {
+    position: relative;
+    top: 0;
+  }
+  .story {
+    display: block;
+  }
+  .story .art {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro h1 span {
+    animation: none;
+  }
+}
+
+.intro h1 {
+  letter-spacing: -0.066em;
+  line-height: 1.035;
+}
+.intro em {
+  letter-spacing: -0.055em;
+}
+.queryLab {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  margin-top: 36px;
+  border-top: 1px solid var(--line);
+  padding-top: 38px;
+}
+.queryLab h3 {
+  font-size: clamp(24px, 2.4vw, 40px);
+  margin-top: 12px;
+  line-height: 1.16;
+}
+.queryLab table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+}
+.queryLab caption,
+.queryLab input {
+  font:
+    14px Consolas,
+    monospace;
+}
+.queryLab caption {
+  text-align: left;
+  padding: 12px 0;
+}
+.queryLab td,
+.queryLab th {
+  padding: 9px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.queryLab input {
+  display: block;
+  margin: 6px 0 16px;
+  padding: 14px;
+  width: 100%;
+}
+.queryLab .steps {
+  margin-bottom: 16px;
+}
+.queryLab form {
+  min-width: 0;
+}
+@media (max-width: 740px) {
+  .queryLab {
+    display: block;
+  }
+  .queryLab form {
+    margin-top: 20px;
+  }
+  .intro h1 {
+    font-size: min(12.65vw, 74px);
+  }
+}
+@media (min-width: 741px) and (max-width: 1020px) {
+  .intro h1 {
+    font-size: 6.5vw;
+  }
+  .queryLab .steps {
+    display: grid;
+  }
+  .intro p {
+    max-width: 41vw;
+  }
+}
+@media (min-width: 741px) and (max-height: 760px) {
+  .stage {
+    min-height: 610px;
+    padding: 52px 0 78px;
+  }
+  .intro h1 {
+    font-size: min(6.25vw, 80px);
+  }
+  .hero .art {
+    width: min(53%, 78vh);
+    right: 0;
+  }
+}
+
+.chapterJump {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin-top: 30px;
+}
+.chapterJump small {
+  display: block;
+  margin-bottom: 5px;
+}
+.chapterJump button:first-child {
+  text-align: left;
+}
+.chapterJump button:last-child {
+  text-align: right;
+}
+dialog #title {
+  transform-origin: left center;
+}
+.story .card[aria-current='step'] b {
+  letter-spacing: 0.04em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion='Static']) .story .card {
+    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  html:not([data-motion='Static']) .story .card[aria-current='step'] {
+    transform: translateX(8px);
+  }
+  html:not([data-motion='Static']) .story .card[aria-current='step'] strong {
+    animation: curtain 0.52s both;
+  }
+  html:not([data-motion='Static']) .counter {
+    animation: lift 0.36s both;
+  }
+}
+.queryLab output {
+  display: block;
+  line-height: 1.6;
+  margin: 14px 0 0;
+}
+.queryLab .btn {
+  min-height: 44px;
+}
+
+.intro h1 {
+  text-wrap: balance;
+}
+.intro p {
+  text-wrap: pretty;
+}
+.dial button {
+  min-height: 40px;
+}
+.story .card .question {
+  max-width: 44ch;
+}
+.recruiter .actions {
+  gap: 12px;
+}
+.recruiter .brief {
+  gap: 18px 36px;
+}
+.recruiter .brief h3 {
+  font-size: 18px;
+}
+@media (max-width: 740px) {
+  .stage {
+    padding-top: 30px;
+  }
+  .intro h1 {
+    margin: 18px 0 14px;
+  }
+  .intro p {
+    line-height: 1.55;
+  }
+  .story .card {
+    padding: 38px 4px;
+  }
+  .story .card strong {
+    font-size: clamp(29px, 8vw, 38px);
+  }
+  .recruiter .actions a.textlink {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body:has(.recruiter) {
+    background: white;
+    color: #111;
+    font:
+      10pt/1.35 Arial,
+      sans-serif;
+  }
+  body:has(.recruiter) :is(header, footer, button, .actions, .skip, dialog) {
+    display: none !important;
+  }
+  .recruiter * {
+    background: none !important;
+    color: #111 !important;
+    animation: none !important;
+  }
+  .recruiter section.wrap {
+    width: 100%;
+    padding: 10pt 0;
+    border-color: #aaa;
+  }
+  .recruiter .brief,
+  .recruiter .projectline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8pt 16pt;
+    padding: 7pt 0;
+    border: none;
+    break-inside: avoid;
+  }
+  .recruiter .brief {
+    margin: 0;
+  }
+  .recruiter h1 {
+    font-size: 24pt;
+    margin: 4pt 0;
+  }
+  .recruiter h2 {
+    font-size: 16pt;
+  }
+  .recruiter .brief h3,
+  .recruiter h3 {
+    font-size: 11pt;
+    margin: 3pt 0;
+  }
+  .recruiter p {
+    margin: 3pt 0;
+    line-height: 1.4;
+  }
+  .recruiter #contact a[href^='https'] {
+    display: block;
+    font-size: 0;
+  }
+  .recruiter #contact a[href^='https']:after {
+    content: attr(href);
+    font-size: 10pt;
+  }
+}
+@media print {
+  .recruiter #contact {
+    font-size: 0;
+  }
+  .recruiter #contact .textlink {
+    font-size: 10pt;
+  }
+  .recruiter section#projects {
+    padding-top: 10pt;
+  }
+}

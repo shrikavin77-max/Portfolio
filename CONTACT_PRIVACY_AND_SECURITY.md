@@ -1,0 +1,5 @@
+# Data handling
+
+Answers live in React memory until closing the dialog. The site does not save enquiries in local storage. Do not submit passwords, health records, payment details or confidential files. The final message can be edited. Web3Forms receives the sender name, reply address, subject, message, verification token and public form identifier after acknowledgement. hCaptcha receives network and device information when loaded. A direct mail link passes draft information to the visitor’s mail client. Calendly processes scheduling independently.
+
+Validate field formats and required values, block the honeypot, require a challenge and lock pending submissions. The adapter times out after 12 seconds. Failures leave the draft available. A timeout can occur after acceptance, so check before retrying. Client checks can be bypassed. Configure provider limits and restrictions, monitor abuse and protect the receiving mailbox. Confirm processor terms, retention and jurisdiction-specific disclosures before enabling the integration.

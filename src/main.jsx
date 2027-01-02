@@ -8,3 +8,7 @@ createRoot(document.getElementById('root')).render(
     <App />
   </StrictMode>,
 )
+import './atlas.css'
+import './exhibition.css'
+
+import './film.css'

@@ -1,0 +1,24 @@
+{
+  "initial": {
+    "gpuReadyByMs": 2378,
+    "loadMs": 65
+  },
+  "sizes": {
+    "Ultra": 780,
+    "High": 780,
+    "Low": 480,
+    "Balanced": 780,
+    "Auto": 780
+  },
+  "profile": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "frames": 394,
+    "ms": 10025,
+    "p50": 33.2,
+    "p95": 33.4,
+    "p99": 33.5,
+    "resolutions": [
+      780
+    ]
+  }
+}

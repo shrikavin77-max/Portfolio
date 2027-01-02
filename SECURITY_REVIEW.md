@@ -1,0 +1,9 @@
+# V3.2 security and privacy review
+
+The runtime-only npm audit reported no known vulnerabilities. The full audit flagged the development server in Vite 8.3.5 under GHSA-p4f5-76q4-ffq7. Updating the lockfile to Vite 8.4.6 cleared the finding. Recheck with npm audit and npm audit --omit=dev before each release. Serve dist through static hosting. Keep development and preview bound to loopback.
+
+The tracked working tree was inventoried and searched for common private key headers, GitHub, cloud and API key patterns and password assignments. No matching secrets surfaced. The public résumé is the only tracked PDF. The owner name, city, academic records, contact address, social handles and team credits are intentional public content. The AI-labeled image in src/assets is unused. No personal content was deleted. This review excludes deleted history, provider-side settings and forensic metadata analysis.
+
+The app stores only theme, view and graphics preferences. The form opens an email client. The masking and classification examples, restricted aggregate parser and search run locally. No SQL interpreter or generated HTML is involved. Use fictional inputs only. There is no analytics, ad tracking or model API. GitHub activity and raw screenshots can disclose ordinary request metadata to GitHub. Returned repository URLs now must match the configured owner and repository name. The profile link and retry remain available when requests fail.
+
+Links supplied by maintainers are trusted content. Require HTTPS or reviewed relative assets. Check redirects and public permissions before adding new links. GitHub Actions uses read-only repository access with checkout credentials disabled. No deployment token or publishing job is configured. A pattern scan and dependency audit are not a penetration test.

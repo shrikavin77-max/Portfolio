@@ -7,26 +7,29 @@
     "start": "vite --open",
     "dev": "vite",
     "build": "vite build",
-    "lint": "oxlint",
+    "lint": "oxlint src tests",
     "preview": "vite preview --open",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "test": "node --test tests/*.test.js",
+    "browser": "node tests/browser.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "film": "node tests/film.mjs",
+    "cross": "node tests/cross.mjs",
+    "release-check": "node tests/release.mjs"
   },
   "dependencies": {
-    "autoprefixer": "^10.6.2",
-    "canvas-confetti": "^1.9.4",
+    "@fontsource-variable/inter": "^6.0.2",
     "lucide-react": "^1.65.0",
-    "postcss": "^8.5.32",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "tailwindcss": "^3.4.19",
-    "three": "^0.187.0"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
     "oxlint": "^1.89.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
     "vite": "^8.3.5"
   }
 }

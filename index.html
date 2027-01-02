@@ -1,19 +1,68 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%2317130F'/><rect x='10' y='10' width='80' height='80' rx='10' fill='%23F47721'/><text x='50' y='65' font-family='Arial Black, sans-serif' font-size='42' font-weight='900' fill='%23FFF2DA' text-anchor='middle'>SK</text></svg>" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-    <title>SHRI KAVIN D K // Retro Creative Developer Portfolio & AI Researcher</title>
-    <meta name="description" content="Retro Creative Developer Portfolio of Shri Kavin D K - AI & Data Science Student at SKCET. Exploring intelligent systems, trustworthy AI architectures, and creative web engineering." />
-    <meta name="theme-color" content="#F47721" />
-
-    <!-- Google Fonts: Retro Display, Editorial Serif, Modern Sans & Monospace -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:ital,opsz,wght@0,9..40,300..900;1,9..40,300..900&family=JetBrains+Mono:ital,wght@0,300..800;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600;1,700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shri Kavin D K — AI &amp; Data Science Portfolio</title>
+    <meta
+      name="description"
+      content="Explore Shri Kavin D K’s AI and data science projects at SKCET, from prompt privacy and trustworthy SQL to thermal simulation and computer vision."
+    />
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="canonical" href="https://shrikavin77-max.github.io/Portfolio/" />
+    <meta
+      property="og:title"
+      content="Shri Kavin D K — AI &amp; Data Science"
+    />
+    <meta
+      property="og:description"
+      content="Projects, research notes and experience in trustworthy AI, data science and engineering."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://shrikavin77-max.github.io/Portfolio/"
+    />
+    <meta
+      property="og:image"
+      content="https://shrikavin77-max.github.io/Portfolio/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Shri Kavin D K",
+        "url": "https://shrikavin77-max.github.io/Portfolio/",
+        "sameAs": [
+          "https://github.com/shrikavin77-max",
+          "https://www.linkedin.com/in/shri-kavin-d-k-1a02343a4/"
+        ]
+      }
+    </script>
+    <script>
+      try {
+        const preference = localStorage.getItem('theme')
+        if (['light', 'dark'].includes(preference))
+          document.documentElement.dataset.theme = preference
+      } catch {}
+    </script>
+    <script>
+      if (matchMedia('(max-width:740px)').matches) {
+        const mode = document.documentElement.dataset.theme
+        const theme =
+          mode ||
+          (matchMedia('(prefers-color-scheme:light)').matches
+            ? 'light'
+            : 'dark')
+        const preload = document.createElement('link')
+        preload.rel = 'preload'
+        preload.as = 'image'
+        preload.href = './knot-' + theme + '-sm.webp'
+        document.head.append(preload)
+      }
+    </script>
   </head>
-  <body class="bg-[#FFF2DA] text-[#17130F] antialiased selection:bg-[#F47721] selection:text-[#FFF2DA] overflow-x-hidden font-sans">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
